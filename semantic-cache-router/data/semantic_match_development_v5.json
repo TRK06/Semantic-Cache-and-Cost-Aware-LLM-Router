@@ -1,0 +1,346 @@
+{
+  "dataset_id": "semantic-cache-development-v5",
+  "title": "Development challenge pairs used to inspect account transfer direction wording",
+  "split": "development",
+  "language": "en",
+  "provenance": "Manually authored development examples. This set was inspected during implementation and guard refinement; it is not used as final evaluation or for threshold selection.",
+  "label_definition": "1 means the two requests have substantially the same answerable intent and could safely share a cached answer in the absence of private context; 0 means different or conflicting intents.",
+  "pairs": [
+    {
+      "id": "v5-pos-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I change the default search engine in Edge?",
+      "query_b": "Where can I choose which search provider Microsoft Edge uses from the address bar?"
+    },
+    {
+      "id": "v5-pos-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is a reasonable humidity level to keep indoors during winter?",
+      "query_b": "What indoor relative humidity range is usually comfortable in cold weather?"
+    },
+    {
+      "id": "v5-pos-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I find the MAC address of my smart TV?",
+      "query_b": "Where in a television's network settings can I view its hardware MAC identifier?"
+    },
+    {
+      "id": "v5-pos-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I make a bar chart from a range of cells in Numbers?",
+      "query_b": "What steps create a bar graph using selected spreadsheet data in Apple Numbers?"
+    },
+    {
+      "id": "v5-pos-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Why do my house lights flicker when the air conditioner starts?",
+      "query_b": "What could cause lamps to briefly dim or flicker as the AC compressor turns on?"
+    },
+    {
+      "id": "v5-pos-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does a deductible apply to in auto insurance?",
+      "query_b": "How does the amount I pay before car insurance covers a claim work?"
+    },
+    {
+      "id": "v5-pos-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I save an email as a PDF in Outlook?",
+      "query_b": "Can I export a message from Outlook to a PDF file, and how?"
+    },
+    {
+      "id": "v5-pos-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How many teaspoons are in one tablespoon?",
+      "query_b": "What is the teaspoon equivalent of a tablespoon in cooking measurements?"
+    },
+    {
+      "id": "v5-pos-09",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Where do I see the apps that have permission to use my Google account?",
+      "query_b": "How can I review third-party services connected to my Google profile?"
+    },
+    {
+      "id": "v5-pos-10",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove a coffee stain from a white cotton shirt?",
+      "query_b": "What should I use to get spilled coffee out of white cotton clothing?"
+    },
+    {
+      "id": "v5-pos-11",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I tell if a USB-C cable supports video output?",
+      "query_b": "What markings or specifications show whether a Type-C cable carries a display signal?"
+    },
+    {
+      "id": "v5-pos-12",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the purpose of a password manager's master password?",
+      "query_b": "Why does a password vault require one primary passphrase to unlock saved logins?"
+    },
+    {
+      "id": "v5-pos-13",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I list all branches in a Git repository?",
+      "query_b": "Which Git command displays local and remote branch names?"
+    },
+    {
+      "id": "v5-pos-14",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What causes a refrigerator to make a clicking noise?",
+      "query_b": "Why might I hear intermittent clicks coming from my fridge?"
+    },
+    {
+      "id": "v5-pos-15",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I unsubscribe from marketing texts sent by a retailer?",
+      "query_b": "What should I reply to stop promotional SMS messages from a store?"
+    },
+    {
+      "id": "v5-pos-16",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between a will and a living trust?",
+      "query_b": "How does a revocable living trust differ from a last will for estate planning?"
+    },
+    {
+      "id": "v5-pos-17",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I make a photo smaller in GIMP without cropping it?",
+      "query_b": "Where can I resize an image in GIMP while retaining the whole picture?"
+    },
+    {
+      "id": "v5-pos-18",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I see the status of a refund on my credit card?",
+      "query_b": "Where can I check whether a card refund has been processed?"
+    },
+    {
+      "id": "v5-pos-19",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does the ECO mode button do on a hybrid car?",
+      "query_b": "How does selecting Eco driving mode affect a hybrid vehicle?"
+    },
+    {
+      "id": "v5-pos-20",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I find duplicate rows in a spreadsheet?",
+      "query_b": "What methods highlight repeated records in an Excel table?"
+    },
+    {
+      "id": "v5-pos-21",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the recommended daily amount of water for an adult?",
+      "query_b": "How much fluid should a typical grown person drink each day?"
+    },
+    {
+      "id": "v5-pos-22",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I turn a voice memo into text on an iPhone?",
+      "query_b": "Can iOS transcribe an audio recording into written words, and where?"
+    },
+    {
+      "id": "v5-pos-23",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I report a suspicious email in Gmail?",
+      "query_b": "Where is the phishing-report option for a message in Gmail?"
+    },
+    {
+      "id": "v5-pos-24",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between baking soda and baking powder?",
+      "query_b": "How do bicarbonate of soda and baking powder behave differently in recipes?"
+    },
+    {
+      "id": "v5-neg-01",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Enable the login alert whenever a new device signs in.",
+      "query_b": "Disable the login alert whenever a new device signs in."
+    },
+    {
+      "id": "v5-neg-02",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Give the bookkeeper permission to download the invoices.",
+      "query_b": "Remove the bookkeeper's permission to download the invoices."
+    },
+    {
+      "id": "v5-neg-03",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Allow the map app to access my precise location.",
+      "query_b": "Stop the map app from accessing my precise location."
+    },
+    {
+      "id": "v5-neg-04",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the font weight so the text looks bolder.",
+      "query_b": "Decrease the font weight so the text looks lighter."
+    },
+    {
+      "id": "v5-neg-05",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Raise the refrigerator temperature setting by two degrees.",
+      "query_b": "Lower the refrigerator temperature setting by two degrees."
+    },
+    {
+      "id": "v5-neg-06",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Zoom in until the map fills the whole display.",
+      "query_b": "Zoom out until the map shows a much wider area."
+    },
+    {
+      "id": "v5-neg-07",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Deposit 60 dollars into the household expenses account.",
+      "query_b": "Withdraw 60 dollars from the household expenses account."
+    },
+    {
+      "id": "v5-neg-08",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Add money to the balance of my transit pass.",
+      "query_b": "Take money out of the balance of my transit pass."
+    },
+    {
+      "id": "v5-neg-09",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Move funds into the vacation account from checking.",
+      "query_b": "Move funds out of the vacation account to checking."
+    },
+    {
+      "id": "v5-neg-10",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Copy the tax files from my work laptop to the office NAS.",
+      "query_b": "Copy the tax files from the office NAS to my work laptop."
+    },
+    {
+      "id": "v5-neg-11",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Send the customer export from the sales system to the analytics service.",
+      "query_b": "Send the customer export from the analytics service to the sales system."
+    },
+    {
+      "id": "v5-neg-12",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Move the pallet from dock three to dock seven.",
+      "query_b": "Move the pallet from dock seven to dock three."
+    },
+    {
+      "id": "v5-neg-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Upload the scanned forms from the copier to the HR folder.",
+      "query_b": "Download the scanned forms from the HR folder to the copier."
+    },
+    {
+      "id": "v5-neg-14",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Import the playlist from the old music service into the new one.",
+      "query_b": "Export the playlist from the new music service into the old one."
+    },
+    {
+      "id": "v5-neg-15",
+      "label": 0,
+      "category": "different_action",
+      "query_a": "How do I archive a Slack channel?",
+      "query_b": "How do I permanently delete a Slack channel?"
+    },
+    {
+      "id": "v5-neg-16",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I edit my contact's home address in the phone book?",
+      "query_b": "How do I edit the mailing address saved on my own account?"
+    },
+    {
+      "id": "v5-neg-17",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How do I cancel the hotel room for the second night only?",
+      "query_b": "How do I cancel the whole hotel reservation?"
+    },
+    {
+      "id": "v5-neg-18",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "When does the train depart from the station on Monday?",
+      "query_b": "When does the train depart from the station on Tuesday?"
+    },
+    {
+      "id": "v5-neg-19",
+      "label": 0,
+      "category": "different_object_same_topic",
+      "query_a": "How do I change the ringtone for incoming calls?",
+      "query_b": "How do I change the sound for incoming text messages?"
+    },
+    {
+      "id": "v5-neg-20",
+      "label": 0,
+      "category": "different_condition",
+      "query_a": "How do I unlock a phone using its passcode?",
+      "query_b": "How do I unlock a phone after forgetting its passcode?"
+    },
+    {
+      "id": "v5-neg-21",
+      "label": 0,
+      "category": "opposite_intent_cancel_confirm",
+      "query_a": "Cancel the pending membership renewal.",
+      "query_b": "Confirm the pending membership renewal."
+    },
+    {
+      "id": "v5-neg-22",
+      "label": 0,
+      "category": "opposite_intent_encrypt_decrypt",
+      "query_a": "Encrypt this backup before storing it online.",
+      "query_b": "Decrypt this backup after retrieving it online."
+    },
+    {
+      "id": "v5-neg-23",
+      "label": 0,
+      "category": "different_intent_same_topic",
+      "query_a": "How do I get notified when a new software update is available?",
+      "query_b": "How do I install software updates automatically as soon as they are available?"
+    },
+    {
+      "id": "v5-neg-24",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I change the contact email for job applications?",
+      "query_b": "How do I change the email associated with payroll deposits?"
+    }
+  ]
+}

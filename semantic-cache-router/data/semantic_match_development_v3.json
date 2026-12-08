@@ -1,0 +1,346 @@
+{
+  "dataset_id": "semantic-cache-development-v3",
+  "title": "Development challenge pairs used to validate final financial-direction wording",
+  "split": "development",
+  "language": "en",
+  "provenance": "Manually authored development examples. This set was inspected during implementation and guard refinement; it is not used as final evaluation or for threshold selection.",
+  "label_definition": "1 means the two requests have substantially the same answerable intent and could safely share a cached answer in the absence of private context; 0 means different or conflicting intents.",
+  "pairs": [
+    {
+      "id": "v3-pos-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I add captions to a video clip in DaVinci Resolve?",
+      "query_b": "Where can I put subtitles on footage using Resolve?"
+    },
+    {
+      "id": "v3-pos-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the safest way to thaw frozen salmon before cooking it?",
+      "query_b": "How should I defrost salmon from the freezer so it is safe to prepare?"
+    },
+    {
+      "id": "v3-pos-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Where do I find the IMEI number for my Android phone?",
+      "query_b": "How can I look up my Android device's IMEI identifier?"
+    },
+    {
+      "id": "v3-pos-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I make a copy of a sheet inside Google Sheets?",
+      "query_b": "What steps duplicate an existing worksheet tab in Google Sheets?"
+    },
+    {
+      "id": "v3-pos-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the recommended tire pressure for my car?",
+      "query_b": "Where can I check the correct PSI for my vehicle's tires?"
+    },
+    {
+      "id": "v3-pos-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I set a custom ringtone for one contact on an iPhone?",
+      "query_b": "Can I give a particular caller a different ringtone in iOS, and how?"
+    },
+    {
+      "id": "v3-pos-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does it mean when a domain's DNS record has expired?",
+      "query_b": "Why would an expired DNS registration stop a website from resolving?"
+    },
+    {
+      "id": "v3-pos-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I make lentils in an Instant Pot without them turning mushy?",
+      "query_b": "What pressure-cooking time keeps Instant Pot lentils from getting overcooked?"
+    },
+    {
+      "id": "v3-pos-09",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I find all the unread emails in Outlook?",
+      "query_b": "Where is the Outlook filter for messages I haven't read yet?"
+    },
+    {
+      "id": "v3-pos-10",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What's the difference between a fixed-rate and adjustable-rate mortgage?",
+      "query_b": "How does a mortgage with a variable interest rate compare with one whose rate stays fixed?"
+    },
+    {
+      "id": "v3-pos-11",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I use a named range in an Excel formula?",
+      "query_b": "What is the syntax for referencing a named cell range in Excel?"
+    },
+    {
+      "id": "v3-pos-12",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Can I renew my library book online, and where is that option?",
+      "query_b": "How do I extend the due date for a checked-out book through the library website?"
+    },
+    {
+      "id": "v3-pos-13",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Why does my electric bill show a demand charge?",
+      "query_b": "What is the peak-demand fee listed on a commercial electricity invoice?"
+    },
+    {
+      "id": "v3-pos-14",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I check which version of macOS is installed?",
+      "query_b": "Where can I see the release number of the operating system on my Mac?"
+    },
+    {
+      "id": "v3-pos-15",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What are common signs that a dog is dehydrated?",
+      "query_b": "How can I tell whether my dog may not be getting enough water?"
+    },
+    {
+      "id": "v3-pos-16",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I pin a message to the top of a Slack channel?",
+      "query_b": "Where is the option to keep an important Slack post visible in its channel?"
+    },
+    {
+      "id": "v3-pos-17",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between a debit memo and a credit memo?",
+      "query_b": "How do debit notes differ from credit notes in accounting?"
+    },
+    {
+      "id": "v3-pos-18",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I find out if my flight is delayed?",
+      "query_b": "Where can I check the current departure status for my airline flight?"
+    },
+    {
+      "id": "v3-pos-19",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove background noise from a recording in Audacity?",
+      "query_b": "What Audacity tool can reduce steady hiss in an audio track?"
+    },
+    {
+      "id": "v3-pos-20",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I share a Wi-Fi password from one iPhone to another?",
+      "query_b": "What is the iOS method for sending a saved wireless password to a nearby iPhone?"
+    },
+    {
+      "id": "v3-pos-21",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does a 5xx error from a website usually indicate?",
+      "query_b": "What does an HTTP server error in the 500 range tell a visitor?"
+    },
+    {
+      "id": "v3-pos-22",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I create a pivot table from sales data in LibreOffice Calc?",
+      "query_b": "How can I summarize a sales spreadsheet with a pivot table in Calc?"
+    },
+    {
+      "id": "v3-pos-23",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the proper way to recycle an old lithium-ion battery?",
+      "query_b": "Where should I take a used rechargeable lithium battery for safe disposal?"
+    },
+    {
+      "id": "v3-pos-24",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I enable dark mode in the Reddit mobile app?",
+      "query_b": "Where can I switch Reddit's phone interface to its dark theme?"
+    },
+    {
+      "id": "v3-neg-01",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Activate automatic backups for this workspace.",
+      "query_b": "Deactivate automatic backups for this workspace."
+    },
+    {
+      "id": "v3-neg-02",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Let the calendar application access my contacts.",
+      "query_b": "Prevent the calendar application from accessing my contacts."
+    },
+    {
+      "id": "v3-neg-03",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Grant guests permission to comment on the document.",
+      "query_b": "Revoke guests' permission to comment on the document."
+    },
+    {
+      "id": "v3-neg-04",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Raise the alert volume on the device.",
+      "query_b": "Lower the alert volume on the device."
+    },
+    {
+      "id": "v3-neg-05",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Make the recipe serve more people by increasing the ingredient amounts.",
+      "query_b": "Make the recipe serve fewer people by reducing the ingredient amounts."
+    },
+    {
+      "id": "v3-neg-06",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the timeout before the screen locks.",
+      "query_b": "Decrease the timeout before the screen locks."
+    },
+    {
+      "id": "v3-neg-07",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Put 125 dollars into the shared travel fund.",
+      "query_b": "Take 125 dollars out of the shared travel fund."
+    },
+    {
+      "id": "v3-neg-08",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Deposit cash into the prepaid account.",
+      "query_b": "Withdraw cash from the prepaid account."
+    },
+    {
+      "id": "v3-neg-09",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Transfer money into my rainy-day savings from checking.",
+      "query_b": "Transfer money out of my rainy-day savings to checking."
+    },
+    {
+      "id": "v3-neg-10",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Move the design files from the shared drive to my laptop.",
+      "query_b": "Move the design files from my laptop to the shared drive."
+    },
+    {
+      "id": "v3-neg-11",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Copy records from the archive database into the live database.",
+      "query_b": "Copy records from the live database into the archive database."
+    },
+    {
+      "id": "v3-neg-12",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Send the shipment from the Portland depot to the Salem depot.",
+      "query_b": "Send the shipment from the Salem depot to the Portland depot."
+    },
+    {
+      "id": "v3-neg-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Upload the scans from my desktop to the cloud folder.",
+      "query_b": "Download the scans from the cloud folder to my desktop."
+    },
+    {
+      "id": "v3-neg-14",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Import events from the team calendar into my private calendar.",
+      "query_b": "Export events from my private calendar into the team calendar."
+    },
+    {
+      "id": "v3-neg-15",
+      "label": 0,
+      "category": "different_action",
+      "query_a": "How can I mute one chat conversation?",
+      "query_b": "How can I delete one chat conversation?"
+    },
+    {
+      "id": "v3-neg-16",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I change the email used to sign in?",
+      "query_b": "How do I change the email address that receives billing statements?"
+    },
+    {
+      "id": "v3-neg-17",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How can I remove one saved payment card?",
+      "query_b": "How can I close the entire online payment account?"
+    },
+    {
+      "id": "v3-neg-18",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "When does the store open on the holiday?",
+      "query_b": "When does the store close on the holiday?"
+    },
+    {
+      "id": "v3-neg-19",
+      "label": 0,
+      "category": "different_object_same_topic",
+      "query_a": "How do I change the screen timeout on my laptop?",
+      "query_b": "How do I change the sleep timeout on my laptop?"
+    },
+    {
+      "id": "v3-neg-20",
+      "label": 0,
+      "category": "different_condition",
+      "query_a": "How do I replace a damaged passport before travel?",
+      "query_b": "How do I apply for a first passport before travel?"
+    },
+    {
+      "id": "v3-neg-21",
+      "label": 0,
+      "category": "opposite_intent_cancel_confirm",
+      "query_a": "Cancel the reservation before the deadline.",
+      "query_b": "Confirm the reservation before the deadline."
+    },
+    {
+      "id": "v3-neg-22",
+      "label": 0,
+      "category": "opposite_intent_encrypt_decrypt",
+      "query_a": "Encrypt the document so others cannot read it.",
+      "query_b": "Decrypt the document so its contents can be read."
+    },
+    {
+      "id": "v3-neg-23",
+      "label": 0,
+      "category": "different_intent_same_topic",
+      "query_a": "How can I receive a warning when storage is almost full?",
+      "query_b": "How can I configure the phone to automatically delete old files when storage is full?"
+    },
+    {
+      "id": "v3-neg-24",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I update the contact phone number for my doctor?",
+      "query_b": "How do I update the emergency phone number for my workplace?"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+# Final verification output
+
+Verification date: 2026-11-03 (sandbox). Results below distinguish default tests, real integrations, learned-model evaluation, and previously captured Compose evidence.
+
+## Complete backend regression suite
+
+Command:
+
+```text
+pytest -q
+```
+
+Final output:
+
+```text
+...ss................................s.......................s.s........ [ 79%]
+..................s                                                      [100%]
+85 passed, 6 skipped in 6.89s
+```
+
+The default suite uses per-test initialized async SQLite databases and deterministic unit providers. Six skips are opt-in integration tests; real Redis and PostgreSQL checks were run separately below. The tests cover atomic budget reservations and transitions, estimated/actual cost provenance, cache-miss coalescing/timeouts, exact cache behavior without embeddings, semantic fail-closed behavior, API reporting, and split/evaluation interval checks.
+
+The concurrent query budget regression passed five further standalone repetitions:
+
+```text
+--- repetition 1 ---
+.                                                                        [100%]
+1 passed in 1.21s
+--- repetition 2 ---
+.                                                                        [100%]
+1 passed in 1.36s
+--- repetition 3 ---
+.                                                                        [100%]
+1 passed in 1.59s
+--- repetition 4 ---
+.                                                                        [100%]
+1 passed in 1.43s
+--- repetition 5 ---
+.                                                                        [100%]
+1 passed in 1.17s
+```
+
+Each case produced both admitted and rejected requests and asserted spend/reservations stayed within the active cap.
+
+## Real PostgreSQL ledger races
+
+PostgreSQL 16.15 was run in a disposable local container. The tests used a dedicated test database and created/dropped a unique schema per case.
+
+```text
+POSTGRES_TEST_DATABASE_URL='postgresql+asyncpg://<test-user>:<test-password>@127.0.0.1:<test-port>/<dedicated-test-db>' \
+  pytest -q tests/test_budget_postgres_integration.py
+```
+
+Output:
+
+```text
+..                                                                       [100%]
+2 passed in 0.90s
+```
+
+The tests covered atomic concurrent admission at a hard budget cap and serialization of top-up versus competing duplicate reconciliations. SQLite race coverage remains in the default suite. The disposable PostgreSQL container/database was removed after verification.
+
+## Real Redis Stack integration
+
+Redis Stack 7.4.0-v3 was used as a live service (not a fake client) with isolated per-test index names. Hash embeddings were selected for this Redis-only check; no learned-model claim is made from it.
+
+```text
+RUN_REDIS_INTEGRATION=1 REDIS_ENABLED=true \
+REDIS_URL=redis://127.0.0.1:6379/0 EMBEDDING_PROVIDER=hash \
+  pytest -q tests/test_redis_statistics.py
+```
+
+Final output:
+
+```text
+....                                                                     [100%]
+4 passed in 1.84s
+```
+
+Coverage included shared counters and expiry across Redis clients, KNN filter construction, and a real cross-instance exact-key lookup with a stored record that had no embedding vector. The latter ran with the semantic validator configured to reject candidates and proved the exact hit bypassed it. The temporary Redis Stack container was removed after the integration check.
+
+## Real Sentence Transformers integration and expanded evaluation
+
+The dedicated integration guard explicitly required the learned MiniLM backend:
+
+```text
+RUN_SEMANTIC_CALIBRATION=1 pytest -q -s tests/test_calibration.py \
+  -k configured_sentence_transformers_calibration_integration
+```
+
+Output:
+
+```text
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|...| 103/103 [...]
+.
+1 passed, 3 deselected in 18.32s
+```
+
+It loaded `sentence-transformers/all-MiniLM-L6-v2`, asserted the learned backend rather than hash fallback, checked 384-dimensional vectors, and ran labeled-pair separation checks. The warning was informational; the model loaded and the test passed.
+
+The expanded evaluation was run with real model inference for MiniLM, MPNet, and the STS CrossEncoder, not mocked or simulated:
+
+```text
+python scripts/evaluate_semantic_matching.py --minimum-precision 0.90 --batch-size 32
+```
+
+It kept the 40-pair calibration set separate and evaluated 96 held-out pairs (the preserved 48-pair final set plus 48 newly authored challenge pairs). Final selected-threshold metrics with the intent guard:
+
+```text
+MiniLM, threshold 0.8981877: precision 0.0000, recall 0.0000, FPR 0.1250, coverage 0.0625
+MPNet, threshold 0.8097183: precision 0.3077, recall 0.0833, FPR 0.1875, coverage 0.1354
+STS CrossEncoder, threshold 0.6722276: precision 0.5455, recall 0.2500, FPR 0.2083, coverage 0.2292
+MiniLM 0.88 -> CrossEncoder 0.9404427 cascade: no final candidates accepted (coverage 0.0000)
+```
+
+Selected CrossEncoder precision has a 95% pair-level Wilson interval of 34.7–73.1%; recall 14.9–38.8%, FPR 11.7–34.3%, and candidate coverage 15.6–32.3%. The score data, labels, pair metadata, source splits, confidence intervals, timing, and category breakdown are saved in:
+
+```text
+data/semantic_match_raw_scores_extended.json
+data/semantic_match_comparison_extended.json
+```
+
+No threshold is declared production-safe. The added dataset labels are manually/agent-authored and not independently adjudicated; metrics are not traffic-weighted and intervals do not account for pair/topic dependence.
+
+## Dashboard production build
+
+Command:
+
+```text
+npm run build
+```
+
+Final output:
+
+```text
+> semantic-cache-router-dashboard@0.1.0 build
+> tsc --noEmit && vite build
+vite v8.3.5 building client environment for production...
+✓ 16 modules transformed.
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:  0.33 kB
+dist/assets/index-Cutf8fWf.css   14.17 kB │ gzip:  3.91 kB
+dist/assets/index-BikuuQe3.js   238.35 kB │ gzip: 74.15 kB
+✓ built in 253ms
+```
+
+## Python compilation and Alembic
+
+Commands:
+
+```text
+python -m compileall -q app scripts tests
+DATABASE_URL="sqlite+aiosqlite:///<temporary-file>" alembic upgrade head
+DATABASE_URL="sqlite+aiosqlite:///<temporary-file>" alembic current
+```
+
+Output:
+
+```text
+compileall: passed
+Running upgrade  -> 0001_request_events
+Running upgrade 0001_request_events -> 0002_budget_accounting
+Running upgrade 0002_budget_accounting -> 0003_accounting_safety
+0003_accounting_safety (head)
+```
+
+The migration used a disposable SQLite file that was removed after verification.
+
+## Docker Compose startup and health checks (prior captured verification)
+
+The full Compose stack had already been started and health-checked in this sandbox. The default Docker bridge could not initialize because the kernel lacks the iptables raw table, so the captured run used a temporary host-network Compose override; the committed Compose file was not modified for that workaround. This Compose check was not rerun in the latest continuation.
+
+Captured output:
+
+```text
+/semantic-cache-router-api-1 running healthy
+/semantic-cache-router-postgres-1 running healthy
+/semantic-cache-router-redis-1 running healthy
+health_status ok
+first success cache_hit= False estimated_cost= 9.3e-06
+second success cache_hit= True cache_type= exact
+redis_scope redis_distributed global_complete= True
+HTTP/1.1 200 OK
+Vary: Origin
+Content-Type: text/html
+Cache-Control: no-cache
+```
+
+The smoke test used PostgreSQL, Redis Stack, the dashboard, a mock LLM provider, and explicit hash embeddings in the API container. It verified a PostgreSQL telemetry/budget path, exact-cache repeat hit, Redis-distributed stats, and dashboard HTTP 200. The real learned embedding models were tested separately above. A live external LLM provider was not tested.
+
+## Re-verification after documentation corrections (2026-12-02)
+
+The default suite and Alembic migrations were re-run after correcting stale documentation statements. No application code was changed in this pass.
+
+```text
+pytest -q
+90 passed, 6 skipped in 26.30s
+```
+
+```text
+DATABASE_URL=sqlite+aiosqlite:///./tmp_mig.db alembic upgrade head
+Running upgrade  -> 0001_request_events
+Running upgrade 0001_request_events -> 0002_budget_accounting
+Running upgrade 0002_budget_accounting -> 0003_accounting_safety
+Running upgrade 0003_accounting_safety -> 0004_unified_platform
+```
+
+The opt-in PostgreSQL, Redis Stack, Sentence Transformers, and CrossEncoder integration tests remain gated by their documented environment variables and were not re-run here.

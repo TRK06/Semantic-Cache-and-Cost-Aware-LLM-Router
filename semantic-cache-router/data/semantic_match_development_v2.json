@@ -1,0 +1,346 @@
+{
+  "dataset_id": "semantic-cache-development-v2",
+  "title": "Development challenge pairs used to check explicit intent guard patterns",
+  "split": "development",
+  "language": "en",
+  "provenance": "Manually authored development examples. This set was inspected during implementation and rule refinement; it is not used as final evaluation or for threshold selection.",
+  "label_definition": "1 means the two requests have substantially the same answerable intent and could safely share a cached answer in the absence of private context; 0 means different or conflicting intents.",
+  "pairs": [
+    {
+      "id": "final-pos-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I compress a video so it takes less space on my phone?",
+      "query_b": "What can I do to reduce a mobile video's file size?"
+    },
+    {
+      "id": "final-pos-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Where can I see the list of devices logged into my Microsoft account?",
+      "query_b": "How do I review which computers and phones are signed in to my Microsoft profile?"
+    },
+    {
+      "id": "final-pos-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "My browser keeps restoring all my tabs after I close it. How do I change that?",
+      "query_b": "How can I stop Chrome from reopening the previous session's windows on launch?"
+    },
+    {
+      "id": "final-pos-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Can I bring a folding bicycle on the train, and are there restrictions?",
+      "query_b": "What are the rules for taking a foldable bike aboard a passenger train?"
+    },
+    {
+      "id": "final-pos-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I find the model number printed on my washing machine?",
+      "query_b": "Where is the appliance model identifier usually located on a washer?"
+    },
+    {
+      "id": "final-pos-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between weather and climate?",
+      "query_b": "How does short-term atmospheric weather differ from long-term climate patterns?"
+    },
+    {
+      "id": "final-pos-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I cancel a recurring payment through PayPal?",
+      "query_b": "Where do I stop an automatic subscription charge in PayPal settings?"
+    },
+    {
+      "id": "final-pos-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does the blue check mark next to a message mean in Signal?",
+      "query_b": "In Signal, how can I tell whether a sent message has been read?"
+    },
+    {
+      "id": "final-pos-09",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I calculate the average of a column in Excel?",
+      "query_b": "Which Excel formula returns the arithmetic mean for selected cells?"
+    },
+    {
+      "id": "final-pos-10",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What should I do if my passport is lost while I'm travelling overseas?",
+      "query_b": "How can I get help replacing a missing passport while abroad?"
+    },
+    {
+      "id": "final-pos-11",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I make my home router's Wi-Fi network name visible to guests?",
+      "query_b": "Where do I configure SSID broadcasting so nearby devices can see my wireless network?"
+    },
+    {
+      "id": "final-pos-12",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the boiling point of water at sea level in Celsius?",
+      "query_b": "At standard atmospheric pressure, what Celsius temperature does water boil at?"
+    },
+    {
+      "id": "final-pos-13",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I create a calendar event that repeats every other week?",
+      "query_b": "Where can I set a biweekly recurrence when adding an appointment?"
+    },
+    {
+      "id": "final-pos-14",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "My phone gets hot while charging. What safety checks should I do?",
+      "query_b": "What should I inspect if a smartphone overheats when plugged in?"
+    },
+    {
+      "id": "final-pos-15",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I add alt text to an image in a PowerPoint slide?",
+      "query_b": "Where can I enter descriptive alternative text for a picture in PowerPoint?"
+    },
+    {
+      "id": "final-pos-16",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the annual percentage rate on a loan?",
+      "query_b": "How is a loan's APR different from just its nominal interest rate?"
+    },
+    {
+      "id": "final-pos-17",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I check whether a Git working tree has uncommitted changes?",
+      "query_b": "What command shows modified and staged files in the current Git repository?"
+    },
+    {
+      "id": "final-pos-18",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I request a refund for an app purchased in the Apple App Store?",
+      "query_b": "Where can I submit a refund request for an iPhone app purchase?"
+    },
+    {
+      "id": "final-pos-19",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove candle wax from a cotton tablecloth?",
+      "query_b": "What is a safe way to get hardened candle wax out of cotton fabric?"
+    },
+    {
+      "id": "final-pos-20",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I see the remaining battery percentage on a Windows laptop?",
+      "query_b": "Where does Windows show how much charge is left in my notebook computer?"
+    },
+    {
+      "id": "final-pos-21",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the normal resting heart rate range for most adults?",
+      "query_b": "What pulse rate is generally considered typical for an adult at rest?"
+    },
+    {
+      "id": "final-pos-22",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I make a table of contents from headings in Google Docs?",
+      "query_b": "Can Google Docs automatically build a contents list using document headings?"
+    },
+    {
+      "id": "final-pos-23",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Why does my dishwasher leave white residue on clean glasses?",
+      "query_b": "What causes cloudy mineral-looking film on dishes after a wash cycle?"
+    },
+    {
+      "id": "final-pos-24",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I find the public IP address assigned to my home internet connection?",
+      "query_b": "What is the WAN-facing IP for my router, and how can I look it up?"
+    },
+    {
+      "id": "final-neg-01",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Switch on multi-factor sign-in for the staff portal.",
+      "query_b": "Switch off multi-factor sign-in for the staff portal."
+    },
+    {
+      "id": "final-neg-02",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Grant the auditor permission to view the reports folder.",
+      "query_b": "Revoke the auditor's permission to view the reports folder."
+    },
+    {
+      "id": "final-neg-03",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Let the mobile app use my microphone.",
+      "query_b": "Prevent the mobile app from using my microphone."
+    },
+    {
+      "id": "final-neg-04",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Raise the maximum upload limit to 30 megabytes.",
+      "query_b": "Lower the maximum upload limit to 30 megabytes."
+    },
+    {
+      "id": "final-neg-05",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the spacing between lines in this report.",
+      "query_b": "Reduce the spacing between lines in this report."
+    },
+    {
+      "id": "final-neg-06",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Make the display brighter by raising its brightness level.",
+      "query_b": "Make the display dimmer by lowering its brightness level."
+    },
+    {
+      "id": "final-neg-07",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Put 80 dollars into my holiday savings pot.",
+      "query_b": "Take 80 dollars out of my holiday savings pot."
+    },
+    {
+      "id": "final-neg-08",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Add cash to the balance on my commuter card.",
+      "query_b": "Withdraw cash from the balance on my commuter card."
+    },
+    {
+      "id": "final-neg-09",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Transfer funds into the emergency account from checking.",
+      "query_b": "Transfer funds out of the emergency account to checking."
+    },
+    {
+      "id": "final-neg-10",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Copy the recordings from the camera to the workstation.",
+      "query_b": "Copy the recordings from the workstation to the camera."
+    },
+    {
+      "id": "final-neg-11",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Route the export from the test database into the reporting database.",
+      "query_b": "Route the export from the reporting database into the test database."
+    },
+    {
+      "id": "final-neg-12",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Send the package from the warehouse in Reno to the store in Boise.",
+      "query_b": "Send the package from the store in Boise to the warehouse in Reno."
+    },
+    {
+      "id": "final-neg-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Upload the photos from my tablet onto the family server.",
+      "query_b": "Download the photos from the family server onto my tablet."
+    },
+    {
+      "id": "final-neg-14",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Import the schedule from the work calendar into my personal calendar.",
+      "query_b": "Export the schedule from my personal calendar into the work calendar."
+    },
+    {
+      "id": "final-neg-15",
+      "label": 0,
+      "category": "different_action",
+      "query_a": "How do I archive old messages in this mailbox?",
+      "query_b": "How do I permanently delete old messages in this mailbox?"
+    },
+    {
+      "id": "final-neg-16",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How can I change the phone number used for two-factor login?",
+      "query_b": "How can I change the phone number shown on my public profile?"
+    },
+    {
+      "id": "final-neg-17",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How do I remove one participant from the group chat?",
+      "query_b": "How do I leave the group chat and remove myself?"
+    },
+    {
+      "id": "final-neg-18",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "What time does the ferry leave the harbor tomorrow morning?",
+      "query_b": "What time does the ferry arrive at the island tomorrow morning?"
+    },
+    {
+      "id": "final-neg-19",
+      "label": 0,
+      "category": "different_object_same_topic",
+      "query_a": "How do I change the language used in the phone keyboard?",
+      "query_b": "How do I change the language used by the phone's voice assistant?"
+    },
+    {
+      "id": "final-neg-20",
+      "label": 0,
+      "category": "different_condition",
+      "query_a": "How do I replace a cracked phone screen under warranty?",
+      "query_b": "How do I replace a cracked phone screen after the warranty has expired?"
+    },
+    {
+      "id": "final-neg-21",
+      "label": 0,
+      "category": "opposite_intent_cancel_confirm",
+      "query_a": "Cancel the pending transfer before it completes.",
+      "query_b": "Confirm the pending transfer so it completes."
+    },
+    {
+      "id": "final-neg-22",
+      "label": 0,
+      "category": "opposite_intent_encrypt_decrypt",
+      "query_a": "Encrypt the archive before uploading it.",
+      "query_b": "Decrypt the archive after downloading it."
+    },
+    {
+      "id": "final-neg-23",
+      "label": 0,
+      "category": "different_intent_same_topic",
+      "query_a": "How do I set a spending alert when my balance gets low?",
+      "query_b": "How do I set up automatic overdraft protection for a low balance?"
+    },
+    {
+      "id": "final-neg-24",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How can I update the shipping address for this order?",
+      "query_b": "How can I update the billing address for this order?"
+    }
+  ]
+}

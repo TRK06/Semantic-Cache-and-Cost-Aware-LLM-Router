@@ -1,0 +1,78 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        INSTALL_EMBEDDINGS: ${INSTALL_EMBEDDINGS:-true}
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://scr:scr_dev_only@postgres:5432/scr
+      REDIS_ENABLED: "true"
+      REDIS_URL: redis://redis:6379/0
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_API_KEY: ${LLM_API_KEY:key_7bnZowGsVlP91fYK}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.openai.com/v1}
+      SMALL_MODEL: ${SMALL_MODEL:-gpt-4o-mini}
+      LARGE_MODEL: ${LARGE_MODEL:-gpt-4o}
+      SMALL_INPUT_PRICE_PER_MILLION: ${SMALL_INPUT_PRICE_PER_MILLION:-0.15}
+      SMALL_OUTPUT_PRICE_PER_MILLION: ${SMALL_OUTPUT_PRICE_PER_MILLION:-0.60}
+      LARGE_INPUT_PRICE_PER_MILLION: ${LARGE_INPUT_PRICE_PER_MILLION:-2.50}
+      LARGE_OUTPUT_PRICE_PER_MILLION: ${LARGE_OUTPUT_PRICE_PER_MILLION:-10.00}
+      PRICING_VERSION: ${PRICING_VERSION:-2026-01}
+      ESTIMATED_OUTPUT_TOKENS: ${ESTIMATED_OUTPUT_TOKENS:-350}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-sentence-transformers}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-384}
+      SEMANTIC_THRESHOLD: ${SEMANTIC_THRESHOLD:-0.88}
+      SEMANTIC_VALIDATOR_ENABLED: ${SEMANTIC_VALIDATOR_ENABLED:-false}
+      SEMANTIC_VALIDATOR_MODEL: ${SEMANTIC_VALIDATOR_MODEL:-cross-encoder/stsb-roberta-base}
+      SEMANTIC_VALIDATOR_THRESHOLD: ${SEMANTIC_VALIDATOR_THRESHOLD:-0.80}
+      SEMANTIC_VALIDATOR_MAX_CANDIDATES: ${SEMANTIC_VALIDATOR_MAX_CANDIDATES:-5}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-3600}
+      MONTHLY_BUDGET_USD: ${MONTHLY_BUDGET_USD:-100}
+      REQUEST_MAX_CHARS: ${REQUEST_MAX_CHARS:-12000}
+      REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-20}
+      REQUEST_COALESCE_TIMEOUT_SECONDS: ${REQUEST_COALESCE_TIMEOUT_SECONDS:-60}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8000/api/v1/health')); assert d.get('status') == 'ok', d"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: scr
+      POSTGRES_USER: scr
+      POSTGRES_PASSWORD: scr_dev_only
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scr -d scr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis/redis-stack-server:7.4.0-v3
+    ports: ["6379:6379"]
+    volumes: ["redis_data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  dashboard:
+    image: node:22-alpine
+    working_dir: /dashboard
+    volumes: ["./dashboard:/dashboard"]
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    depends_on: [api]
+volumes:
+  postgres_data:
+  redis_data:

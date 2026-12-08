@@ -1,0 +1,171 @@
+{
+  "title": "Semantic Cache Router benchmark",
+  "generated_at_utc": "2026-12-06T15:31:38Z",
+  "measurement_type": "simulated_offline_mock_replay",
+  "provider_calls": 0,
+  "dataset": [
+    {
+      "id": "q1",
+      "query": "What is a semantic cache?",
+      "group": "simple",
+      "repeat": false
+    },
+    {
+      "id": "q2",
+      "query": "Define semantic caching.",
+      "group": "paraphrase",
+      "repeat": false
+    },
+    {
+      "id": "q3",
+      "query": "What is a semantic cache?",
+      "group": "repeat",
+      "repeat": true
+    },
+    {
+      "id": "q4",
+      "query": "Explain the trade-offs of semantic caching for a multi-tenant production architecture.",
+      "group": "complex",
+      "repeat": false
+    },
+    {
+      "id": "q5",
+      "query": "How can I reduce API latency?",
+      "group": "simple",
+      "repeat": false
+    },
+    {
+      "id": "q6",
+      "query": "How do I reduce response time from an API?",
+      "group": "hard_negative",
+      "repeat": false
+    },
+    {
+      "id": "q7",
+      "query": "Based on the previous message, what should I change in my code?",
+      "group": "context_dependent",
+      "repeat": false
+    },
+    {
+      "id": "q8",
+      "query": "Compare exact-match and semantic caching, then recommend invalidation rules.",
+      "group": "complex",
+      "repeat": false
+    },
+    {
+      "id": "q9",
+      "query": "How can I reduce API latency?",
+      "group": "repeat",
+      "repeat": true
+    }
+  ],
+  "methodology": {
+    "same_order_and_workload_for_each_configuration": true,
+    "pricing_version": "2026-01",
+    "token_estimate": "ceil(characters/4), approximate",
+    "cache_policy": "configured threshold 0.88; in-memory vector scan",
+    "answer_quality": "not measured; no real model or human evaluation was run",
+    "cache_precision": "not measured; no labeled relevance/correctness annotations",
+    "model_escalation": "not measured; mocked replay does not simulate provider failure/escalation",
+    "latency": "local Python harness wall clock only; not representative of service or API latency"
+  },
+  "results": {
+    "A_large_every": {
+      "requests": 9,
+      "llm_calls": 9,
+      "cache_hits": 0,
+      "cache_hit_rate": 0.0,
+      "estimated_cost_usd": 0.00202,
+      "cost_per_query_usd": 0.0002244444,
+      "p50_local_simulation_ms": 0.3878,
+      "p95_local_simulation_ms": 0.4228,
+      "model_distribution": {
+        "gpt-4o": 9
+      },
+      "cache_precision": null,
+      "model_escalation_rate": null,
+      "answer_correctness": null,
+      "answer_relevance": null,
+      "failure_rate": 0.0,
+      "note": "Mock/offline replay; precision, escalation and answer quality are unscored. Latency is this local deterministic harness, not network/provider latency."
+    },
+    "B_small_every": {
+      "requests": 9,
+      "llm_calls": 9,
+      "cache_hits": 0,
+      "cache_hit_rate": 0.0,
+      "estimated_cost_usd": 0.0001212,
+      "cost_per_query_usd": 1.34667e-05,
+      "p50_local_simulation_ms": 0.7163,
+      "p95_local_simulation_ms": 0.9024,
+      "model_distribution": {
+        "gpt-4o-mini": 9
+      },
+      "cache_precision": null,
+      "model_escalation_rate": null,
+      "answer_correctness": null,
+      "answer_relevance": null,
+      "failure_rate": 0.0,
+      "note": "Mock/offline replay; precision, escalation and answer quality are unscored. Latency is this local deterministic harness, not network/provider latency."
+    },
+    "C_semantic_cache_large_fallback": {
+      "requests": 9,
+      "llm_calls": 7,
+      "cache_hits": 2,
+      "cache_hit_rate": 0.2222222222222222,
+      "estimated_cost_usd": 0.0016725,
+      "cost_per_query_usd": 0.0001858333,
+      "p50_local_simulation_ms": 1.618,
+      "p95_local_simulation_ms": 13.936,
+      "model_distribution": {
+        "gpt-4o": 7
+      },
+      "cache_precision": null,
+      "model_escalation_rate": null,
+      "answer_correctness": null,
+      "answer_relevance": null,
+      "failure_rate": 0.0,
+      "note": "Mock/offline replay; precision, escalation and answer quality are unscored. Latency is this local deterministic harness, not network/provider latency."
+    },
+    "D_semantic_cache_cost_router": {
+      "requests": 9,
+      "llm_calls": 7,
+      "cache_hits": 2,
+      "cache_hit_rate": 0.2222222222222222,
+      "estimated_cost_usd": 0.00043405,
+      "cost_per_query_usd": 4.82278e-05,
+      "p50_local_simulation_ms": 2.2844,
+      "p95_local_simulation_ms": 4.0907,
+      "model_distribution": {
+        "gpt-4o-mini": 6,
+        "gpt-4o": 1
+      },
+      "cache_precision": null,
+      "model_escalation_rate": null,
+      "answer_correctness": null,
+      "answer_relevance": null,
+      "failure_rate": 0.0,
+      "note": "Mock/offline replay; precision, escalation and answer quality are unscored. Latency is this local deterministic harness, not network/provider latency."
+    },
+    "E_exact_cache_cost_router": {
+      "requests": 9,
+      "llm_calls": 7,
+      "cache_hits": 2,
+      "cache_hit_rate": 0.2222222222222222,
+      "estimated_cost_usd": 0.00043405,
+      "cost_per_query_usd": 4.82278e-05,
+      "p50_local_simulation_ms": 1.7648,
+      "p95_local_simulation_ms": 1.9807,
+      "model_distribution": {
+        "gpt-4o-mini": 6,
+        "gpt-4o": 1
+      },
+      "cache_precision": null,
+      "model_escalation_rate": null,
+      "answer_correctness": null,
+      "answer_relevance": null,
+      "failure_rate": 0.0,
+      "note": "Mock/offline replay; precision, escalation and answer quality are unscored. Latency is this local deterministic harness, not network/provider latency."
+    }
+  }
+}

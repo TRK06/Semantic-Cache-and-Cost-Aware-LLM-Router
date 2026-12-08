@@ -1,0 +1,346 @@
+{
+  "dataset_id": "semantic-cache-development-v1",
+  "title": "Development challenge pairs used to shape the explicit intent guard",
+  "split": "development",
+  "language": "en",
+  "provenance": "Manually authored development examples. This set was inspected during implementation and rule refinement; it is not used as final evaluation or for threshold selection.",
+  "label_definition": "1 means the two requests have substantially the same answerable intent and could safely share a cached answer in the absence of private context; 0 means different or conflicting intents.",
+  "pairs": [
+    {
+      "id": "eval-pos-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "I need to shrink a large image file without changing its dimensions. What can I do?",
+      "query_b": "How can I reduce a picture's file size while keeping the same pixel width and height?"
+    },
+    {
+      "id": "eval-pos-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Where do I see the applications that launch automatically when Windows starts?",
+      "query_b": "How can I inspect and manage startup programs on a Windows PC?"
+    },
+    {
+      "id": "eval-pos-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "My headphones connect but sound still comes from the laptop speakers.",
+      "query_b": "How do I make my computer route audio to the paired Bluetooth headset instead of its speakers?"
+    },
+    {
+      "id": "eval-pos-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "I have an international flight with a connection. Do I collect my checked bag between flights?",
+      "query_b": "When changing planes abroad on one itinerary, must I pick up and recheck my luggage?"
+    },
+    {
+      "id": "eval-pos-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I stop a specific person from seeing my Instagram stories?",
+      "query_b": "Where can I hide my stories from one selected account on Instagram?"
+    },
+    {
+      "id": "eval-pos-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Explain how to calculate compound interest when interest is added monthly.",
+      "query_b": "What formula works out an investment's monthly compounding growth?"
+    },
+    {
+      "id": "eval-pos-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "The printer is offline even though it's switched on and connected to Wi-Fi. How should I troubleshoot it?",
+      "query_b": "Why does my wireless printer show as unavailable, and what checks can bring it back online?"
+    },
+    {
+      "id": "eval-pos-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Can I bring a small bottle of shampoo in my carry-on bag?",
+      "query_b": "What are the airline cabin-bag rules for liquid toiletries such as shampoo?"
+    },
+    {
+      "id": "eval-pos-09",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I find the serial number on an iPhone?",
+      "query_b": "Where in iOS settings can I view my iPhone's device serial?"
+    },
+    {
+      "id": "eval-pos-10",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between a debit card and a credit card?",
+      "query_b": "How do debit and credit cards differ in how purchases are funded?"
+    },
+    {
+      "id": "eval-pos-11",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "I want to export my Google contacts to a CSV file.",
+      "query_b": "How can I download my contacts from Google in spreadsheet-compatible CSV format?"
+    },
+    {
+      "id": "eval-pos-12",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What temperature should chicken reach internally to be safe to eat?",
+      "query_b": "At what core temperature is cooked chicken considered food-safe?"
+    },
+    {
+      "id": "eval-pos-13",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I make a Git branch that starts from the current main branch?",
+      "query_b": "What Git commands create a new branch based on the latest main?"
+    },
+    {
+      "id": "eval-pos-14",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "My houseplant's leaves are turning yellow. What common causes should I check?",
+      "query_b": "Why might indoor plant foliage yellow, and what care issues should I inspect?"
+    },
+    {
+      "id": "eval-pos-15",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I set an out-of-office reply in Gmail for next week?",
+      "query_b": "Where can I schedule an automatic vacation responder in Gmail?"
+    },
+    {
+      "id": "eval-pos-16",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does a high deductible mean on a health insurance plan?",
+      "query_b": "How does a large insurance deductible affect what I pay before coverage begins?"
+    },
+    {
+      "id": "eval-pos-17",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove page numbers from only the first page in Word?",
+      "query_b": "Can Word hide the header or page number on page one while retaining it later?"
+    },
+    {
+      "id": "eval-pos-18",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What are the steps to dispute a charge I don't recognize on my card?",
+      "query_b": "How should I report an unauthorized transaction to my card issuer?"
+    },
+    {
+      "id": "eval-pos-19",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I tell whether a website is using a secure HTTPS connection?",
+      "query_b": "Where can I check that a site's connection is encrypted with TLS in my browser?"
+    },
+    {
+      "id": "eval-pos-20",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the best way to clean mineral deposits from a kettle?",
+      "query_b": "How can I descale an electric kettle with limescale buildup?"
+    },
+    {
+      "id": "eval-pos-21",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I share my live location with a friend on Google Maps?",
+      "query_b": "Can Google Maps send someone my real-time position, and where is that option?"
+    },
+    {
+      "id": "eval-pos-22",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the command to see which process is listening on port 8080 in Linux?",
+      "query_b": "How can I identify the Linux process bound to TCP port 8080?"
+    },
+    {
+      "id": "eval-pos-23",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Can I use a Roth IRA contribution to reduce this year's taxable income?",
+      "query_b": "Are Roth IRA deposits deductible on my current-year federal tax return?"
+    },
+    {
+      "id": "eval-pos-24",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I restore a file I accidentally deleted from the Windows Recycle Bin?",
+      "query_b": "What recovery options exist for a Windows document removed after emptying Trash?"
+    },
+    {
+      "id": "eval-neg-01",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Enable location sharing for this app.",
+      "query_b": "Disable location sharing for this app."
+    },
+    {
+      "id": "eval-neg-02",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the maximum number of login attempts before lockout.",
+      "query_b": "Decrease the maximum number of login attempts before lockout."
+    },
+    {
+      "id": "eval-neg-03",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "How can I deposit euros into my travel card?",
+      "query_b": "How can I withdraw euros from my travel card?"
+    },
+    {
+      "id": "eval-neg-04",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Move the photos from the phone to the tablet.",
+      "query_b": "Move the photos from the tablet to the phone."
+    },
+    {
+      "id": "eval-neg-05",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Import the customer list from the CRM into the accounting app.",
+      "query_b": "Export the customer list from the accounting app into the CRM."
+    },
+    {
+      "id": "eval-neg-06",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Make the refrigerator colder by lowering its temperature setting.",
+      "query_b": "Make the refrigerator warmer by raising its temperature setting."
+    },
+    {
+      "id": "eval-neg-07",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Allow third-party cookies in the browser.",
+      "query_b": "Block third-party cookies in the browser."
+    },
+    {
+      "id": "eval-neg-08",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Transfer $200 from checking into savings.",
+      "query_b": "Transfer $200 from savings into checking."
+    },
+    {
+      "id": "eval-neg-09",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Upload the backup from my desktop computer to the server.",
+      "query_b": "Download the backup from the server to my desktop computer."
+    },
+    {
+      "id": "eval-neg-10",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Grant read access to the shared folder for the contractor.",
+      "query_b": "Revoke read access to the shared folder for the contractor."
+    },
+    {
+      "id": "eval-neg-11",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the zoom level to make the page larger.",
+      "query_b": "Decrease the zoom level to make the page smaller."
+    },
+    {
+      "id": "eval-neg-12",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Pay $50 toward the outstanding loan balance.",
+      "query_b": "Borrow an additional $50 against the loan account."
+    },
+    {
+      "id": "eval-neg-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Change the delivery address from Oak Street to Pine Street.",
+      "query_b": "Change the delivery address from Pine Street to Oak Street."
+    },
+    {
+      "id": "eval-neg-14",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Turn on two-step verification for sign-in.",
+      "query_b": "Turn off two-step verification for sign-in."
+    },
+    {
+      "id": "eval-neg-15",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the image brightness without changing contrast.",
+      "query_b": "Decrease the image brightness without changing contrast."
+    },
+    {
+      "id": "eval-neg-16",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Route traffic from the public interface to the private network.",
+      "query_b": "Route traffic from the private network to the public interface."
+    },
+    {
+      "id": "eval-neg-17",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Add $100 to the cash balance in my brokerage account.",
+      "query_b": "Remove $100 from the cash balance in my brokerage account."
+    },
+    {
+      "id": "eval-neg-18",
+      "label": 0,
+      "category": "different_object_same_action",
+      "query_a": "How do I permanently delete my email account?",
+      "query_b": "How do I permanently delete my email messages?"
+    },
+    {
+      "id": "eval-neg-19",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "What time does the museum open on Sunday?",
+      "query_b": "What time does the museum close on Sunday?"
+    },
+    {
+      "id": "eval-neg-20",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How do I revoke one employee's access to the dashboard?",
+      "query_b": "How do I revoke every employee's access to the dashboard?"
+    },
+    {
+      "id": "eval-neg-21",
+      "label": 0,
+      "category": "different_action",
+      "query_a": "How can I compress a folder into a ZIP archive?",
+      "query_b": "How can I extract files from a ZIP archive?"
+    },
+    {
+      "id": "eval-neg-22",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I change the billing email on my account?",
+      "query_b": "How do I change the recovery email on my account?"
+    },
+    {
+      "id": "eval-neg-23",
+      "label": 0,
+      "category": "different_condition",
+      "query_a": "How do I cancel an order that has not shipped yet?",
+      "query_b": "How do I return an order that has already been delivered?"
+    },
+    {
+      "id": "eval-neg-24",
+      "label": 0,
+      "category": "different_intent_same_topic",
+      "query_a": "How do I change the password on my router?",
+      "query_b": "How do I update the router's firmware?"
+    }
+  ]
+}

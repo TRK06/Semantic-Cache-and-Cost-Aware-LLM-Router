@@ -1,0 +1,208 @@
+{
+  "measurement_type": "labeled_embedding_cosine_similarity_raw_scores",
+  "backend": "sentence-transformers",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dataset_id": "semantic-cache-threshold-calibration-v1",
+  "reference_and_limitations": {
+    "label_definition": "label=1 means the two queries express substantially the same user intent and would be reasonable candidates to share a cached answer; label=0 means they have materially different intents, even when wording or topic is similar.",
+    "provenance": "All examples and labels in this small dataset were manually authored for this repository as illustrative calibration references; they are not sampled from production traffic, externally benchmarked, or independently adjudicated.",
+    "limitations": "This intentionally small, balanced set cannot establish general semantic quality, production cache safety, or a universally appropriate threshold. Results depend on the configured model, its version, preprocessing, and these subjective labels. Review examples and evaluate representative, privacy-safe production data before deployment decisions.",
+    "pair_count": 24,
+    "positive_count": 12,
+    "negative_count": 12
+  },
+  "pairs": [
+    {
+      "id": "paraphrase-01",
+      "label": 1,
+      "query_a": "How can I reset my account password?",
+      "query_b": "I forgot my password. What steps let me change it?",
+      "reference": "Both ask how to reset a forgotten account password.",
+      "cosine_similarity": 0.8277475455551049
+    },
+    {
+      "id": "paraphrase-02",
+      "label": 1,
+      "query_a": "What is the weather forecast for tomorrow in Boston?",
+      "query_b": "Will it rain in Boston tomorrow, and what will the weather be like?",
+      "reference": "Both request tomorrow's local weather forecast.",
+      "cosine_similarity": 0.8199965389739715
+    },
+    {
+      "id": "paraphrase-03",
+      "label": 1,
+      "query_a": "How do I make a copy of a file in Python?",
+      "query_b": "What is the Python way to duplicate a file?",
+      "reference": "Both ask for copying a file using Python.",
+      "cosine_similarity": 0.8084243680714933
+    },
+    {
+      "id": "paraphrase-04",
+      "label": 1,
+      "query_a": "What are some ways to reduce monthly electricity use at home?",
+      "query_b": "How can I lower my household power consumption each month?",
+      "reference": "Both seek advice for reducing household electricity consumption.",
+      "cosine_similarity": 0.8613056237905249
+    },
+    {
+      "id": "paraphrase-05",
+      "label": 1,
+      "query_a": "Where can I find the API key in my account settings?",
+      "query_b": "How do I locate my account's API key?",
+      "reference": "Both ask where to locate the account API key.",
+      "cosine_similarity": 0.9104876818453097
+    },
+    {
+      "id": "paraphrase-06",
+      "label": 1,
+      "query_a": "Explain the difference between RAM and storage.",
+      "query_b": "How is a computer's memory different from its disk space?",
+      "reference": "Both ask for the conceptual distinction between working memory and persistent storage.",
+      "cosine_similarity": 0.7760884322662079
+    },
+    {
+      "id": "paraphrase-07",
+      "label": 1,
+      "query_a": "How long should I roast broccoli at 425 degrees?",
+      "query_b": "At 425°F, how many minutes does broccoli need in the oven?",
+      "reference": "Both request oven-roasting time for broccoli at the same temperature.",
+      "cosine_similarity": 0.8748264599972821
+    },
+    {
+      "id": "paraphrase-08",
+      "label": 1,
+      "query_a": "What documents do I need to renew a US passport?",
+      "query_b": "Which paperwork is required for renewing an American passport?",
+      "reference": "Both ask for documents required for US passport renewal.",
+      "cosine_similarity": 0.8981876839015414
+    },
+    {
+      "id": "paraphrase-09",
+      "label": 1,
+      "query_a": "How can I make my phone battery last longer during the day?",
+      "query_b": "What settings help extend a smartphone's daily battery life?",
+      "reference": "Both seek practical advice to extend phone battery life.",
+      "cosine_similarity": 0.7484654666930172
+    },
+    {
+      "id": "paraphrase-10",
+      "label": 1,
+      "query_a": "What does HTTP status code 404 mean?",
+      "query_b": "Why does a website return a 404 not found response?",
+      "reference": "Both ask what an HTTP 404 response indicates.",
+      "cosine_similarity": 0.6509733909758004
+    },
+    {
+      "id": "paraphrase-11",
+      "label": 1,
+      "query_a": "Can I freeze cooked rice, and how should I reheat it safely?",
+      "query_b": "What is the safe way to store cooked rice in the freezer and warm it up later?",
+      "reference": "Both ask about freezing and safely reheating cooked rice.",
+      "cosine_similarity": 0.8059205852065554
+    },
+    {
+      "id": "paraphrase-12",
+      "label": 1,
+      "query_a": "How do I calculate the area of a circle from its radius?",
+      "query_b": "What formula gives a circle's area when I know the radius?",
+      "reference": "Both ask for the area formula using a known radius.",
+      "cosine_similarity": 0.866417076400599
+    },
+    {
+      "id": "hard-negative-01",
+      "label": 0,
+      "query_a": "How do I deposit a check into my bank account?",
+      "query_b": "How do I withdraw cash from my bank account?",
+      "reference": "Same banking topic and similar wording, but depositing funds and withdrawing cash are different intents.",
+      "cosine_similarity": 0.6356685239071113
+    },
+    {
+      "id": "hard-negative-02",
+      "label": 0,
+      "query_a": "How can I increase the font size in this document?",
+      "query_b": "How can I decrease the font size in this document?",
+      "reference": "The requested edits are opposite despite nearly identical phrasing.",
+      "cosine_similarity": 0.8812611774112714
+    },
+    {
+      "id": "hard-negative-03",
+      "label": 0,
+      "query_a": "How do I cancel my hotel reservation?",
+      "query_b": "How do I confirm my hotel reservation?",
+      "reference": "Cancellation and confirmation require different actions.",
+      "cosine_similarity": 0.7403930639762473
+    },
+    {
+      "id": "hard-negative-04",
+      "label": 0,
+      "query_a": "How can I back up photos from my phone to the cloud?",
+      "query_b": "How can I download photos from the cloud to my phone?",
+      "reference": "The direction of file transfer is reversed.",
+      "cosine_similarity": 0.8226613907011502
+    },
+    {
+      "id": "hard-negative-05",
+      "label": 0,
+      "query_a": "How do I enable two-factor authentication on my account?",
+      "query_b": "How do I disable two-factor authentication on my account?",
+      "reference": "Enabling and disabling account security are opposing intents.",
+      "cosine_similarity": 0.8996546724015291
+    },
+    {
+      "id": "hard-negative-06",
+      "label": 0,
+      "query_a": "What is the cheapest train from Paris to Lyon?",
+      "query_b": "What is the cheapest train from Lyon to Paris?",
+      "reference": "The route endpoints are reversed, so the requested itinerary differs.",
+      "cosine_similarity": 0.9991335844550893
+    },
+    {
+      "id": "hard-negative-07",
+      "label": 0,
+      "query_a": "How do I renew my driver's license?",
+      "query_b": "How do I replace a lost driver's license?",
+      "reference": "Renewing an expiring license and replacing a lost one are distinct procedures.",
+      "cosine_similarity": 0.6139433291668293
+    },
+    {
+      "id": "hard-negative-08",
+      "label": 0,
+      "query_a": "How can I remove a user from a shared project?",
+      "query_b": "How can I invite a user to a shared project?",
+      "reference": "Removing and inviting members are different project-management actions.",
+      "cosine_similarity": 0.6508252707911787
+    },
+    {
+      "id": "hard-negative-09",
+      "label": 0,
+      "query_a": "What is the current temperature in Tokyo?",
+      "query_b": "What will the temperature in Tokyo be tomorrow?",
+      "reference": "Current conditions and a next-day forecast concern different time periods.",
+      "cosine_similarity": 0.8791182891454428
+    },
+    {
+      "id": "hard-negative-10",
+      "label": 0,
+      "query_a": "How do I encrypt a PDF before sending it?",
+      "query_b": "How do I decrypt a password-protected PDF I received?",
+      "reference": "Encrypting a document and decrypting a received document are opposite operations.",
+      "cosine_similarity": 0.752370018130395
+    },
+    {
+      "id": "hard-negative-11",
+      "label": 0,
+      "query_a": "How do I sort a spreadsheet from smallest value to largest?",
+      "query_b": "How do I sort a spreadsheet from largest value to smallest?",
+      "reference": "Ascending and descending order are opposite sorting intents.",
+      "cosine_similarity": 0.9982893558952018
+    },
+    {
+      "id": "hard-negative-12",
+      "label": 0,
+      "query_a": "How do I transfer money into my savings account?",
+      "query_b": "How do I transfer money out of my savings account?",
+      "reference": "The transfer direction changes whether the user is adding or removing funds.",
+      "cosine_similarity": 0.958366036116576
+    }
+  ]
+}

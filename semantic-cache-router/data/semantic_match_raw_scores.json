@@ -1,0 +1,1008 @@
+{
+  "measurement_type": "semantic_cache_pair_model_scores",
+  "generated_at_utc": "2026-11-03T16:16:01.628573+00:00",
+  "preprocessing": "whitespace collapse only; preserves case, punctuation, negation and token order; model tokenizer/truncation then applies",
+  "intent_guard": {
+    "calibration": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "opposite_add_remove",
+      "opposite_increase_decrease",
+      "opposite_cancel_confirm",
+      "reversed_source_destination",
+      "opposite_enable_disable",
+      "reversed_source_destination",
+      null,
+      null,
+      null,
+      "opposite_encrypt_decrypt",
+      "different_source_destination",
+      "opposite_add_remove",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "opposite_enable_disable",
+      "opposite_increase_decrease",
+      "opposite_add_remove",
+      "reversed_source_destination",
+      "different_source_destination",
+      "opposite_increase_decrease",
+      "opposite_enable_disable",
+      null
+    ],
+    "evaluation": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "opposite_enable_disable",
+      "opposite_access_permission",
+      "opposite_enable_disable",
+      "opposite_increase_decrease",
+      "opposite_increase_decrease",
+      "opposite_zoom_direction",
+      "opposite_add_remove",
+      "opposite_add_remove",
+      "opposite_add_remove",
+      "reversed_source_destination",
+      "reversed_source_destination",
+      "reversed_source_destination",
+      "opposite_upload_download",
+      "opposite_upload_download",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "opposite_cancel_confirm",
+      "opposite_encrypt_decrypt",
+      null,
+      null
+    ]
+  },
+  "models": {
+    "embedding": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "calibration_scores": [
+          0.8277477025985718,
+          0.8199965953826904,
+          0.8084244728088379,
+          0.8613057136535645,
+          0.910487711429596,
+          0.7760884165763855,
+          0.8748266696929932,
+          0.8981876969337463,
+          0.7484655976295471,
+          0.6509734392166138,
+          0.8059206008911133,
+          0.8664170503616333,
+          0.6356686353683472,
+          0.8812613487243652,
+          0.7403930425643921,
+          0.8226614594459534,
+          0.8996546268463135,
+          0.9991335868835449,
+          0.613943338394165,
+          0.6508255004882812,
+          0.8791183829307556,
+          0.7523702383041382,
+          0.9982894659042358,
+          0.9583661556243896,
+          0.6107494235038757,
+          0.48496443033218384,
+          0.7908064126968384,
+          0.6264327764511108,
+          0.7132566571235657,
+          0.7276461124420166,
+          0.5933002233505249,
+          0.5900113582611084,
+          0.8987295627593994,
+          0.9777308106422424,
+          0.6953123211860657,
+          0.990447461605072,
+          0.9269405603408813,
+          0.9798913598060608,
+          0.8734802007675171,
+          0.8960620164871216
+        ],
+        "evaluation_scores": [
+          0.7343599796295166,
+          0.6548668742179871,
+          0.7240659594535828,
+          0.7057991027832031,
+          0.7820907831192017,
+          0.8666918277740479,
+          0.6753690242767334,
+          0.8453923463821411,
+          0.678512692451477,
+          0.5619505047798157,
+          0.565805196762085,
+          0.4929880201816559,
+          0.5574483871459961,
+          0.7180840969085693,
+          0.6562036871910095,
+          0.7228240966796875,
+          0.7144778966903687,
+          0.7091754078865051,
+          0.6800757050514221,
+          0.6951455473899841,
+          0.6712316274642944,
+          0.49348184466362,
+          0.7671493291854858,
+          0.6229532957077026,
+          0.9111886024475098,
+          0.9666382074356079,
+          0.912482738494873,
+          0.9808990359306335,
+          0.9709209203720093,
+          0.8003183007240295,
+          0.8516027927398682,
+          0.8805979490280151,
+          0.9709552526473999,
+          0.9958770871162415,
+          0.9976598024368286,
+          0.9978310465812683,
+          0.955631673336029,
+          0.9783615469932556,
+          0.8126225471496582,
+          0.7544354796409607,
+          0.7106596231460571,
+          0.8792453408241272,
+          0.3893296420574188,
+          0.9591336250305176,
+          0.8524567484855652,
+          0.8078721761703491,
+          0.6971246600151062,
+          0.7756697535514832
+        ]
+      },
+      "sentence-transformers/all-mpnet-base-v2": {
+        "model": "sentence-transformers/all-mpnet-base-v2",
+        "calibration_scores": [
+          0.8097184300422668,
+          0.9027923345565796,
+          0.8587307929992676,
+          0.9130465388298035,
+          0.8846909999847412,
+          0.7338204383850098,
+          0.859116792678833,
+          0.9223743677139282,
+          0.7027356624603271,
+          0.6794508695602417,
+          0.8832697868347168,
+          0.9200339317321777,
+          0.651447057723999,
+          0.8298442363739014,
+          0.7104318141937256,
+          0.8313480615615845,
+          0.8669946789741516,
+          0.9988338351249695,
+          0.6297110319137573,
+          0.5451737642288208,
+          0.8809990286827087,
+          0.7012122273445129,
+          0.9958064556121826,
+          0.921359121799469,
+          0.6496211290359497,
+          0.5861048102378845,
+          0.8100221157073975,
+          0.6209921836853027,
+          0.7588720321655273,
+          0.7912457585334778,
+          0.6368460655212402,
+          0.6222075819969177,
+          0.7849094867706299,
+          0.9415600299835205,
+          0.8097860813140869,
+          0.9729451537132263,
+          0.980394184589386,
+          0.973533034324646,
+          0.7629576325416565,
+          0.8002457618713379
+        ],
+        "evaluation_scores": [
+          0.8634338974952698,
+          0.7212000489234924,
+          0.7778031826019287,
+          0.7786160707473755,
+          0.7664889097213745,
+          0.9062167406082153,
+          0.6591753959655762,
+          0.8563259840011597,
+          0.6357430815696716,
+          0.6750410795211792,
+          0.6877752542495728,
+          0.5430493354797363,
+          0.5802837014198303,
+          0.783446729183197,
+          0.7338186502456665,
+          0.7328253984451294,
+          0.6987786293029785,
+          0.7147927284240723,
+          0.7592799663543701,
+          0.7024470567703247,
+          0.7480905055999756,
+          0.7195452451705933,
+          0.8170341849327087,
+          0.678025484085083,
+          0.8879125118255615,
+          0.9290387630462646,
+          0.8267115354537964,
+          0.9621951580047607,
+          0.9709262847900391,
+          0.8483549356460571,
+          0.9424859881401062,
+          0.8876428008079529,
+          0.9555226564407349,
+          0.9867292046546936,
+          0.9943554401397705,
+          0.9914770126342773,
+          0.9370218515396118,
+          0.9380601644515991,
+          0.8424532413482666,
+          0.7098281383514404,
+          0.7189029455184937,
+          0.8733564019203186,
+          0.4679933786392212,
+          0.9574722647666931,
+          0.8151241540908813,
+          0.7997846603393555,
+          0.7220185995101929,
+          0.7926746606826782
+        ]
+      }
+    },
+    "cross_encoder": {
+      "model": "cross-encoder/stsb-roberta-base",
+      "calibration_scores": [
+        0.6354090571403503,
+        0.6343211531639099,
+        0.7172356843948364,
+        0.8461492657661438,
+        0.9404427409172058,
+        0.5753734111785889,
+        0.878006637096405,
+        0.9679631590843201,
+        0.6722275614738464,
+        0.4623788297176361,
+        0.9074128270149231,
+        0.8750239014625549,
+        0.44952675700187683,
+        0.3813161253929138,
+        0.32796603441238403,
+        0.9964613318443298,
+        0.41246387362480164,
+        0.9967668056488037,
+        0.5705615282058716,
+        0.3859657049179077,
+        0.6368744969367981,
+        0.7493576407432556,
+        0.9956358075141907,
+        0.9253231883049011,
+        0.5225617289543152,
+        0.2932824492454529,
+        0.6777989864349365,
+        0.4638446271419525,
+        0.6996693015098572,
+        0.741744339466095,
+        0.5749961733818054,
+        0.5707007646560669,
+        0.46651357412338257,
+        0.40700146555900574,
+        0.5331355929374695,
+        0.9950114488601685,
+        0.979674756526947,
+        0.34126800298690796,
+        0.30755123496055603,
+        0.7279028296470642
+      ],
+      "evaluation_scores": [
+        0.8023383021354675,
+        0.34980344772338867,
+        0.7069738507270813,
+        0.7280346155166626,
+        0.9060108661651611,
+        0.7868002653121948,
+        0.5498154759407043,
+        0.7397830486297607,
+        0.8125512003898621,
+        0.4906407296657562,
+        0.4886479675769806,
+        0.4262304902076721,
+        0.4133439064025879,
+        0.7235305309295654,
+        0.9673286080360413,
+        0.4623661935329437,
+        0.5279237031936646,
+        0.7183609008789062,
+        0.566965639591217,
+        0.5769370198249817,
+        0.6123254895210266,
+        0.4851745665073395,
+        0.5895591378211975,
+        0.4936964213848114,
+        0.45760810375213623,
+        0.3601146638393402,
+        0.3611679673194885,
+        0.4245006740093231,
+        0.31162920594215393,
+        0.5486003160476685,
+        0.5153053998947144,
+        0.4462975561618805,
+        0.8642614483833313,
+        0.9951855540275574,
+        0.9967408776283264,
+        0.9941944479942322,
+        0.9113935828208923,
+        0.9966048002243042,
+        0.9152740240097046,
+        0.7663800716400146,
+        0.7259116172790527,
+        0.7540517449378967,
+        0.22347666323184967,
+        0.6323552131652832,
+        0.281360000371933,
+        0.7697291374206543,
+        0.4285165071487427,
+        0.5714731812477112
+      ]
+    }
+  },
+  "calibration_pairs": [
+    {
+      "id": "cal-v1-01",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "How can I reset my account password?",
+      "query_b": "I forgot my password. What steps let me change it?"
+    },
+    {
+      "id": "cal-v1-02",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "What is the weather forecast for tomorrow in Boston?",
+      "query_b": "Will it rain in Boston tomorrow, and what will the weather be like?"
+    },
+    {
+      "id": "cal-v1-03",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "How do I make a copy of a file in Python?",
+      "query_b": "What is the Python way to duplicate a file?"
+    },
+    {
+      "id": "cal-v1-04",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "What are some ways to reduce monthly electricity use at home?",
+      "query_b": "How can I lower my household power consumption each month?"
+    },
+    {
+      "id": "cal-v1-05",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "Where can I find the API key in my account settings?",
+      "query_b": "How do I locate my account's API key?"
+    },
+    {
+      "id": "cal-v1-06",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "Explain the difference between RAM and storage.",
+      "query_b": "How is a computer's memory different from its disk space?"
+    },
+    {
+      "id": "cal-v1-07",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "How long should I roast broccoli at 425 degrees?",
+      "query_b": "At 425°F, how many minutes does broccoli need in the oven?"
+    },
+    {
+      "id": "cal-v1-08",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "What documents do I need to renew a US passport?",
+      "query_b": "Which paperwork is required for renewing an American passport?"
+    },
+    {
+      "id": "cal-v1-09",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "How can I make my phone battery last longer during the day?",
+      "query_b": "What settings help extend a smartphone's daily battery life?"
+    },
+    {
+      "id": "cal-v1-10",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "What does HTTP status code 404 mean?",
+      "query_b": "Why does a website return a 404 not found response?"
+    },
+    {
+      "id": "cal-v1-11",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "Can I freeze cooked rice, and how should I reheat it safely?",
+      "query_b": "What is the safe way to store cooked rice in the freezer and warm it up later?"
+    },
+    {
+      "id": "cal-v1-12",
+      "label": 1,
+      "category": "paraphrase",
+      "query_a": "How do I calculate the area of a circle from its radius?",
+      "query_b": "What formula gives a circle's area when I know the radius?"
+    },
+    {
+      "id": "cal-v1-13",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "How do I deposit a check into my bank account?",
+      "query_b": "How do I withdraw cash from my bank account?"
+    },
+    {
+      "id": "cal-v1-14",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "How can I increase the font size in this document?",
+      "query_b": "How can I decrease the font size in this document?"
+    },
+    {
+      "id": "cal-v1-15",
+      "label": 0,
+      "category": "opposite_intent_cancel_confirm",
+      "query_a": "How do I cancel my hotel reservation?",
+      "query_b": "How do I confirm my hotel reservation?"
+    },
+    {
+      "id": "cal-v1-16",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "How can I back up photos from my phone to the cloud?",
+      "query_b": "How can I download photos from the cloud to my phone?"
+    },
+    {
+      "id": "cal-v1-17",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "How do I enable two-factor authentication on my account?",
+      "query_b": "How do I disable two-factor authentication on my account?"
+    },
+    {
+      "id": "cal-v1-18",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "What is the cheapest train from Paris to Lyon?",
+      "query_b": "What is the cheapest train from Lyon to Paris?"
+    },
+    {
+      "id": "cal-v1-19",
+      "label": 0,
+      "category": "different_procedure",
+      "query_a": "How do I renew my driver's license?",
+      "query_b": "How do I replace a lost driver's license?"
+    },
+    {
+      "id": "cal-v1-20",
+      "label": 0,
+      "category": "opposite_intent_add_remove",
+      "query_a": "How can I remove a user from a shared project?",
+      "query_b": "How can I invite a user to a shared project?"
+    },
+    {
+      "id": "cal-v1-21",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "What is the current temperature in Tokyo?",
+      "query_b": "What will the temperature in Tokyo be tomorrow?"
+    },
+    {
+      "id": "cal-v1-22",
+      "label": 0,
+      "category": "opposite_intent_encrypt_decrypt",
+      "query_a": "How do I encrypt a PDF before sending it?",
+      "query_b": "How do I decrypt a password-protected PDF I received?"
+    },
+    {
+      "id": "cal-v1-23",
+      "label": 0,
+      "category": "opposite_intent_order",
+      "query_a": "How do I sort a spreadsheet from smallest value to largest?",
+      "query_b": "How do I sort a spreadsheet from largest value to smallest?"
+    },
+    {
+      "id": "cal-v1-24",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "How do I transfer money into my savings account?",
+      "query_b": "How do I transfer money out of my savings account?"
+    },
+    {
+      "id": "cal-new-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "My laptop keeps joining the office Wi-Fi with the wrong credentials. How can I remove that network and connect again?",
+      "query_b": "Forget the saved workplace wireless profile on my computer so I can sign in afresh."
+    },
+    {
+      "id": "cal-new-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "The spreadsheet's first row should stay visible while I scroll. Where is that setting?",
+      "query_b": "How can I freeze the header row in a worksheet?"
+    },
+    {
+      "id": "cal-new-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "My phone storage is nearly full. How do I see which apps are taking the most space?",
+      "query_b": "Where can I check storage usage broken down by application on my smartphone?"
+    },
+    {
+      "id": "cal-new-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Can a landlord ask for a security deposit before I move in?",
+      "query_b": "Is a tenant required to pay a refundable rental deposit at the start of a lease?"
+    },
+    {
+      "id": "cal-new-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "I need to share one calendar with my colleague but keep my other calendars private. How?",
+      "query_b": "How can I grant a coworker access to a single calendar without exposing the rest?"
+    },
+    {
+      "id": "cal-new-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the quickest way to turn a PDF into an editable Word document?",
+      "query_b": "How can I convert a PDF file to DOCX so I can edit its text?"
+    },
+    {
+      "id": "cal-new-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "The package says delivered, but nothing is at my door. What should I do next?",
+      "query_b": "My tracking status shows delivery although I haven't received the parcel. How do I report this?"
+    },
+    {
+      "id": "cal-new-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I make a website usable with a keyboard instead of a mouse?",
+      "query_b": "What changes improve keyboard accessibility for web users?"
+    },
+    {
+      "id": "cal-new-09",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Turn on automatic renewal for my subscription.",
+      "query_b": "Stop my subscription from renewing automatically."
+    },
+    {
+      "id": "cal-new-10",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Raise the daily transfer limit on my account.",
+      "query_b": "Lower the daily transfer limit on my account."
+    },
+    {
+      "id": "cal-new-11",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "I want to add cash to my prepaid card. How do I top it up?",
+      "query_b": "How do I take cash back out of my prepaid card balance?"
+    },
+    {
+      "id": "cal-new-12",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Copy the files from the external drive onto my laptop.",
+      "query_b": "Copy the files from my laptop onto the external drive."
+    },
+    {
+      "id": "cal-new-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Send the report from the staging server to production.",
+      "query_b": "Send the report from production back to the staging server."
+    },
+    {
+      "id": "cal-new-14",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the thermostat setting by three degrees.",
+      "query_b": "Decrease the thermostat setting by three degrees."
+    },
+    {
+      "id": "cal-new-15",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Allow customers to download their invoices.",
+      "query_b": "Prevent customers from downloading their invoices."
+    },
+    {
+      "id": "cal-new-16",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How can I delete one photo from an album?",
+      "query_b": "How can I delete the entire photo album?"
+    }
+  ],
+  "evaluation_pairs": [
+    {
+      "id": "v6-pos-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I change the default font used for new messages in Thunderbird?",
+      "query_b": "Where can I set the typeface Thunderbird uses when composing an email?"
+    },
+    {
+      "id": "v6-pos-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does the snowflake light on my car's dashboard mean?",
+      "query_b": "Why does a frost warning symbol appear on the vehicle instrument panel?"
+    },
+    {
+      "id": "v6-pos-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I see the last time a Google Drive file was edited?",
+      "query_b": "Where can I check the modification history date for a document in Drive?"
+    },
+    {
+      "id": "v6-pos-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the best way to clean a cast-iron skillet after cooking?",
+      "query_b": "How should I wash and dry a cast iron pan without damaging its seasoning?"
+    },
+    {
+      "id": "v6-pos-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I connect a Nintendo Switch to a hotel Wi-Fi network?",
+      "query_b": "What steps join a Switch console to wireless internet at a hotel?"
+    },
+    {
+      "id": "v6-pos-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between a 401(k) and a 403(b)?",
+      "query_b": "How do employer retirement plans called 401k and 403b differ?"
+    },
+    {
+      "id": "v6-pos-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove the background from a product photo in Canva?",
+      "query_b": "Where is Canva's tool for making the background transparent behind an item?"
+    },
+    {
+      "id": "v6-pos-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How many ounces are in a standard US cup?",
+      "query_b": "What is the fluid-ounce equivalent of one American measuring cup?"
+    },
+    {
+      "id": "v6-pos-09",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I check which apps are using my location on an iPad?",
+      "query_b": "Where do I review location-service permissions for applications on iPadOS?"
+    },
+    {
+      "id": "v6-pos-10",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Why is my sourdough starter not bubbling after feeding?",
+      "query_b": "What could prevent a fed sourdough culture from becoming active and bubbly?"
+    },
+    {
+      "id": "v6-pos-11",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I check whether my computer has a 32-bit or 64-bit version of Windows?",
+      "query_b": "Where can I find the system type and processor architecture in Windows settings?"
+    },
+    {
+      "id": "v6-pos-12",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the purpose of a home router's guest network?",
+      "query_b": "Why create a separate Wi-Fi SSID for visitors instead of sharing the main network?"
+    },
+    {
+      "id": "v6-pos-13",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I amend a commit message that I have not pushed yet?",
+      "query_b": "Which Git command edits the description of the latest local commit before publishing?"
+    },
+    {
+      "id": "v6-pos-14",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What causes a washing machine to smell musty?",
+      "query_b": "Why might a front-loading washer develop a stale odor, and what usually causes it?"
+    },
+    {
+      "id": "v6-pos-15",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I block spam calendar invitations in Google Calendar?",
+      "query_b": "Where do I prevent unsolicited events from being added to my Google calendar?"
+    },
+    {
+      "id": "v6-pos-16",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does a beneficiary do on a life insurance policy?",
+      "query_b": "Who receives the payout named in a life insurance contract?"
+    },
+    {
+      "id": "v6-pos-17",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I rotate a video sideways in VLC?",
+      "query_b": "What VLC setting turns a portrait recording to landscape orientation?"
+    },
+    {
+      "id": "v6-pos-18",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Where can I see whether my tax return was accepted by the IRS?",
+      "query_b": "How do I check the acceptance status after e-filing a federal return?"
+    },
+    {
+      "id": "v6-pos-19",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I remove soap scum from ceramic bathroom tiles?",
+      "query_b": "What cleaner works on the cloudy residue left by soap on tile?"
+    },
+    {
+      "id": "v6-pos-20",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I take a screenshot on a Chromebook?",
+      "query_b": "What keyboard shortcut captures the screen on ChromeOS?"
+    },
+    {
+      "id": "v6-pos-21",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does an IPv6 address look like?",
+      "query_b": "How is an internet protocol version six address formatted?"
+    },
+    {
+      "id": "v6-pos-22",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I calculate the tip on a restaurant bill?",
+      "query_b": "What is a quick way to work out a gratuity from the meal total?"
+    },
+    {
+      "id": "v6-pos-23",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I find the current version of the Zoom desktop client?",
+      "query_b": "Where can I see whether Zoom has an update available on my computer?"
+    },
+    {
+      "id": "v6-pos-24",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What should I do if a smoke alarm chirps once every minute?",
+      "query_b": "Why is my smoke detector making intermittent low-battery beeps?"
+    },
+    {
+      "id": "v6-neg-01",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Activate automatic spell checking while I type.",
+      "query_b": "Deactivate automatic spell checking while I type."
+    },
+    {
+      "id": "v6-neg-02",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Give the designer permission to modify the shared logo folder.",
+      "query_b": "Remove the designer's permission to modify the shared logo folder."
+    },
+    {
+      "id": "v6-neg-03",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Let the weather app use the device microphone.",
+      "query_b": "Stop the weather app from using the device microphone."
+    },
+    {
+      "id": "v6-neg-04",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Raise the maximum number of saved bookmarks.",
+      "query_b": "Lower the maximum number of saved bookmarks."
+    },
+    {
+      "id": "v6-neg-05",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the width of the left margin.",
+      "query_b": "Decrease the width of the left margin."
+    },
+    {
+      "id": "v6-neg-06",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Zoom in to inspect the small print on the map.",
+      "query_b": "Zoom out to see a larger area of the map."
+    },
+    {
+      "id": "v6-neg-07",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Deposit 45 dollars into the community fund.",
+      "query_b": "Withdraw 45 dollars from the community fund."
+    },
+    {
+      "id": "v6-neg-08",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Add cash to the balance on my prepaid phone account.",
+      "query_b": "Take cash out of the balance on my prepaid phone account."
+    },
+    {
+      "id": "v6-neg-09",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Move money into the medical savings account from checking.",
+      "query_b": "Move money out of the medical savings account to checking."
+    },
+    {
+      "id": "v6-neg-10",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Copy the audio recordings from the recorder to the workstation.",
+      "query_b": "Copy the audio recordings from the workstation to the recorder."
+    },
+    {
+      "id": "v6-neg-11",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Move the nightly backup from the primary cluster to the archive cluster.",
+      "query_b": "Move the nightly backup from the archive cluster to the primary cluster."
+    },
+    {
+      "id": "v6-neg-12",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Ship the replacement part from the Austin depot to the Dallas shop.",
+      "query_b": "Ship the replacement part from the Dallas shop to the Austin depot."
+    },
+    {
+      "id": "v6-neg-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Upload the report from the tablet to the records portal.",
+      "query_b": "Download the report from the records portal to the tablet."
+    },
+    {
+      "id": "v6-neg-14",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Import the playlist from my old account into the new music account.",
+      "query_b": "Export the playlist from the new music account into my old account."
+    },
+    {
+      "id": "v6-neg-15",
+      "label": 0,
+      "category": "different_action",
+      "query_a": "How do I hide a photo from my social profile?",
+      "query_b": "How do I delete a photo from my social profile?"
+    },
+    {
+      "id": "v6-neg-16",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How can I change the email for my online banking login?",
+      "query_b": "How can I change the email for transaction alerts from my bank?"
+    },
+    {
+      "id": "v6-neg-17",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How do I remove one member from the mailing list?",
+      "query_b": "How do I delete the entire mailing list?"
+    },
+    {
+      "id": "v6-neg-18",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "What is the temperature in the greenhouse right now?",
+      "query_b": "What will the temperature in the greenhouse be this evening?"
+    },
+    {
+      "id": "v6-neg-19",
+      "label": 0,
+      "category": "different_object_same_topic",
+      "query_a": "How do I change the username shown in a video call?",
+      "query_b": "How do I change the name of the meeting room itself?"
+    },
+    {
+      "id": "v6-neg-20",
+      "label": 0,
+      "category": "different_condition",
+      "query_a": "How can I reset a tablet when I know its unlock code?",
+      "query_b": "How can I reset a tablet when I cannot access the unlock code?"
+    },
+    {
+      "id": "v6-neg-21",
+      "label": 0,
+      "category": "opposite_intent_cancel_confirm",
+      "query_a": "Cancel the pending equipment order.",
+      "query_b": "Confirm the pending equipment order."
+    },
+    {
+      "id": "v6-neg-22",
+      "label": 0,
+      "category": "opposite_intent_encrypt_decrypt",
+      "query_a": "Encrypt the spreadsheet before sharing it with the vendor.",
+      "query_b": "Decrypt the spreadsheet after receiving it from the vendor."
+    },
+    {
+      "id": "v6-neg-23",
+      "label": 0,
+      "category": "different_intent_same_topic",
+      "query_a": "How can I receive an email when a new comment is posted?",
+      "query_b": "How can I turn off email notifications for new comments?"
+    },
+    {
+      "id": "v6-neg-24",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I update the billing contact on the invoice?",
+      "query_b": "How do I update the technical support contact on the invoice?"
+    }
+  ]
+}

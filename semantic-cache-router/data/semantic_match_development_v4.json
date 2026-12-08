@@ -1,0 +1,346 @@
+{
+  "dataset_id": "semantic-cache-development-v4",
+  "title": "Development challenge pairs used to inspect permission and zoom-direction guard cases",
+  "split": "development",
+  "language": "en",
+  "provenance": "Manually authored development examples. This set was inspected during implementation and guard refinement; it is not used as final evaluation or for threshold selection.",
+  "label_definition": "1 means the two requests have substantially the same answerable intent and could safely share a cached answer in the absence of private context; 0 means different or conflicting intents.",
+  "pairs": [
+    {
+      "id": "v4-pos-01",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I convert a HEIC photo so a Windows computer can open it?",
+      "query_b": "What is the easiest way to turn an iPhone HEIC image into a Windows-compatible format?"
+    },
+    {
+      "id": "v4-pos-02",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Where can I see the expiration date on my driver's license?",
+      "query_b": "How do I find out when my driving licence needs to be renewed?"
+    },
+    {
+      "id": "v4-pos-03",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove a saved password from Firefox?",
+      "query_b": "Where can I delete a login credential stored by the Firefox password manager?"
+    },
+    {
+      "id": "v4-pos-04",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the safest internal temperature for cooked ground beef?",
+      "query_b": "How hot must hamburger meat get in the middle to be food safe?"
+    },
+    {
+      "id": "v4-pos-05",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I make a numbered list in Apple Pages?",
+      "query_b": "Where is the feature for adding ordered numbering to paragraphs in Pages?"
+    },
+    {
+      "id": "v4-pos-06",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between RAM and cache memory?",
+      "query_b": "How does a computer's main memory differ from its processor cache?"
+    },
+    {
+      "id": "v4-pos-07",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I stop an app from sending marketing notifications on Android?",
+      "query_b": "Where can I silence promotional push alerts from one Android application?"
+    },
+    {
+      "id": "v4-pos-08",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Why does my car's check-engine light come on after refueling?",
+      "query_b": "What can cause the engine warning lamp to appear just after filling the gas tank?"
+    },
+    {
+      "id": "v4-pos-09",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I find the total number of words in a Google Doc?",
+      "query_b": "Where does Google Docs show the document's word count?"
+    },
+    {
+      "id": "v4-pos-10",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the difference between a debit card and an ATM card?",
+      "query_b": "How does a payment debit card differ from a bank card used only to withdraw cash?"
+    },
+    {
+      "id": "v4-pos-11",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I check the remaining data allowance on my mobile plan?",
+      "query_b": "Where can I see how much cellular data I have left this billing cycle?"
+    },
+    {
+      "id": "v4-pos-12",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "Can I freeze fresh mushrooms, and how should I prepare them first?",
+      "query_b": "What is the proper way to freeze uncooked mushrooms for later use?"
+    },
+    {
+      "id": "v4-pos-13",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I create a pull request on GitHub from my feature branch?",
+      "query_b": "What steps open a GitHub PR to merge my work branch into the main project?"
+    },
+    {
+      "id": "v4-pos-14",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does the amber wrench icon on a car dashboard mean?",
+      "query_b": "Why might a yellow service-tool symbol illuminate on a vehicle's instrument panel?"
+    },
+    {
+      "id": "v4-pos-15",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I see which devices are connected to my home Wi-Fi?",
+      "query_b": "Where do I view the current client list on a wireless router?"
+    },
+    {
+      "id": "v4-pos-16",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is an escrow account used for when buying a house?",
+      "query_b": "Why does a home purchase use a third-party escrow account?"
+    },
+    {
+      "id": "v4-pos-17",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I add a signature line to a Word document?",
+      "query_b": "Where can I insert a place for someone to sign in Microsoft Word?"
+    },
+    {
+      "id": "v4-pos-18",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I report a pothole to the city of Chicago?",
+      "query_b": "Where can Chicago residents submit a municipal road-pothole complaint?"
+    },
+    {
+      "id": "v4-pos-19",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What is the best way to remove hard-water stains from a shower door?",
+      "query_b": "How can I clean mineral spots left by hard water on glass shower panels?"
+    },
+    {
+      "id": "v4-pos-20",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I set a timer on a Canon camera?",
+      "query_b": "Where can I configure the self-timer before taking a photo on a Canon?"
+    },
+    {
+      "id": "v4-pos-21",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "What does the term open-source software mean?",
+      "query_b": "What does it mean when an application publishes its source code under an open license?"
+    },
+    {
+      "id": "v4-pos-22",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I calculate sales tax on a purchase?",
+      "query_b": "What formula works out the tax amount added to an item's price?"
+    },
+    {
+      "id": "v4-pos-23",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How do I remove an object from a picture in Photoshop?",
+      "query_b": "Which Photoshop tools can erase an unwanted item from a photo?"
+    },
+    {
+      "id": "v4-pos-24",
+      "label": 1,
+      "category": "challenging_paraphrase",
+      "query_a": "How can I find out if my package requires a signature at delivery?",
+      "query_b": "Where can I check whether the courier needs someone to sign for my parcel?"
+    },
+    {
+      "id": "v4-neg-01",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Turn on the automatic screen rotation feature.",
+      "query_b": "Turn off the automatic screen rotation feature."
+    },
+    {
+      "id": "v4-neg-02",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Allow the photo editor to access my camera roll.",
+      "query_b": "Block the photo editor from accessing my camera roll."
+    },
+    {
+      "id": "v4-neg-03",
+      "label": 0,
+      "category": "opposite_intent_enable_disable",
+      "query_a": "Give the intern permission to edit the project board.",
+      "query_b": "Remove the intern's permission to edit the project board."
+    },
+    {
+      "id": "v4-neg-04",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Raise the minimum password length to 14 characters.",
+      "query_b": "Lower the minimum password length to 14 characters."
+    },
+    {
+      "id": "v4-neg-05",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Increase the fan speed by one level.",
+      "query_b": "Decrease the fan speed by one level."
+    },
+    {
+      "id": "v4-neg-06",
+      "label": 0,
+      "category": "opposite_intent_increase_decrease",
+      "query_a": "Make the map zoom in closer to the streets.",
+      "query_b": "Make the map zoom out farther from the streets."
+    },
+    {
+      "id": "v4-neg-07",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Deposit money into the children's college account.",
+      "query_b": "Withdraw money from the children's college account."
+    },
+    {
+      "id": "v4-neg-08",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Add cash to my digital wallet balance.",
+      "query_b": "Remove cash from my digital wallet balance."
+    },
+    {
+      "id": "v4-neg-09",
+      "label": 0,
+      "category": "opposite_intent_deposit_withdraw",
+      "query_a": "Transfer funds into my brokerage account from the bank.",
+      "query_b": "Transfer funds out of my brokerage account to the bank."
+    },
+    {
+      "id": "v4-neg-10",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Copy the videos from the phone to the memory card.",
+      "query_b": "Copy the videos from the memory card to the phone."
+    },
+    {
+      "id": "v4-neg-11",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Move the backup from the local server to the remote server.",
+      "query_b": "Move the backup from the remote server to the local server."
+    },
+    {
+      "id": "v4-neg-12",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Send the parcel from the Denver branch to the Phoenix branch.",
+      "query_b": "Send the parcel from the Phoenix branch to the Denver branch."
+    },
+    {
+      "id": "v4-neg-13",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Upload documents from the office computer to the shared cloud drive.",
+      "query_b": "Download documents from the shared cloud drive to the office computer."
+    },
+    {
+      "id": "v4-neg-14",
+      "label": 0,
+      "category": "opposite_intent_source_destination",
+      "query_a": "Import contacts from the company directory into my address book.",
+      "query_b": "Export contacts from my address book into the company directory."
+    },
+    {
+      "id": "v4-neg-15",
+      "label": 0,
+      "category": "different_action",
+      "query_a": "How do I put a file into a password-protected ZIP archive?",
+      "query_b": "How do I extract a file from a password-protected ZIP archive?"
+    },
+    {
+      "id": "v4-neg-16",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I change the username on my bank account?",
+      "query_b": "How do I change the beneficiary on my bank account?"
+    },
+    {
+      "id": "v4-neg-17",
+      "label": 0,
+      "category": "different_scope",
+      "query_a": "How do I cancel one attendee's registration for the workshop?",
+      "query_b": "How do I cancel the entire workshop registration?"
+    },
+    {
+      "id": "v4-neg-18",
+      "label": 0,
+      "category": "different_time",
+      "query_a": "When does the library stop accepting returns today?",
+      "query_b": "When does the library start accepting returns today?"
+    },
+    {
+      "id": "v4-neg-19",
+      "label": 0,
+      "category": "different_object_same_topic",
+      "query_a": "How do I change the desktop wallpaper on my computer?",
+      "query_b": "How do I change the lock-screen image on my computer?"
+    },
+    {
+      "id": "v4-neg-20",
+      "label": 0,
+      "category": "different_condition",
+      "query_a": "How do I recover photos from a phone with a working display?",
+      "query_b": "How do I recover photos from a phone that will not power on?"
+    },
+    {
+      "id": "v4-neg-21",
+      "label": 0,
+      "category": "opposite_intent_cancel_confirm",
+      "query_a": "Cancel my appointment scheduled for Friday.",
+      "query_b": "Confirm my appointment scheduled for Friday."
+    },
+    {
+      "id": "v4-neg-22",
+      "label": 0,
+      "category": "opposite_intent_encrypt_decrypt",
+      "query_a": "Encrypt the message before sending it to the team.",
+      "query_b": "Decrypt the message after receiving it from the team."
+    },
+    {
+      "id": "v4-neg-23",
+      "label": 0,
+      "category": "different_intent_same_topic",
+      "query_a": "How can I receive a notice when my subscription payment fails?",
+      "query_b": "How can I update the payment method before my subscription renews?"
+    },
+    {
+      "id": "v4-neg-24",
+      "label": 0,
+      "category": "different_entity",
+      "query_a": "How do I change the email address for shipping notifications?",
+      "query_b": "How do I change the email address for monthly invoices?"
+    }
+  ]
+}
