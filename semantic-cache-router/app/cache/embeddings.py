@@ -37,10 +37,12 @@ class EmbeddingService:
                 self._model=model; self.dimensions=int(actual); self.backend='sentence-transformers'
                 return
             except Exception as exc:
-                self.error=f'sentence_transformers unavailable ({type(exc).__name__}: {exc}); falling back to hash embeddings'
-                # Graceful fallback: keep the system functional with deterministic hash embeddings
-                # instead of marking the entire embedding backend as unavailable.
-        self._hash=HashEmbedding(cfg.embedding_dimensions); self.backend='hash'
+                # Never silently substitute hash vectors for a semantic model: exact-match caching
+                # keeps working while semantic reuse is reported as unavailable.
+                self._model=None; self.backend='unavailable'
+                self.error=f'sentence_transformers unavailable ({type(exc).__name__}: {exc})'
+                return
+        self.error=f'Unsupported embedding provider: {cfg.embedding_provider!r}'
 
     @property
     def available(self): return self.backend in {'sentence-transformers','hash'}

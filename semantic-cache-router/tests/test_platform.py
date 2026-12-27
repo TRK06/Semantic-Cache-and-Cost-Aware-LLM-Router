@@ -44,7 +44,7 @@ def test_conversation_persistence_chat_and_tenant_isolation():
         request_id=history.json()['items'][0]['request_id']
         detail=client.get(f'/api/v1/requests/{request_id}',headers=HEADERS)
         assert detail.status_code==200
-        assert detail.json()['provider']=='openai' and detail.json()['query_preview']=='Give me a concrete example.'
+        assert detail.json()['provider']=='mock' and detail.json()['query_preview']=='Give me a concrete example.'
         assert detail.json()['cache_explanation'].startswith('A model generated')
         assert client.get(f'/api/v1/requests/{request_id}',headers={'X-Tenant-ID':'other'}).status_code==404
 

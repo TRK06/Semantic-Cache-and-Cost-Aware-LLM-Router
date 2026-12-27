@@ -9,49 +9,33 @@ from app.config import get_settings
 from app.llm.cost_calculator import CostCalculator, estimate_tokens
 from app.llm.provider import Provider
 from app.routing.router import ModelRouter
-from app.services.query_service import QueryService
 
-def _get_benchmark_mode():
-    """Determine benchmark mode from environment variables."""
-    mode = os.getenv('BENCHMARK_MODE', 'offline').lower()
-    if mode not in ('offline', 'live'):
-        return 'offline'  # default
-    return mode
+def _get_benchmark_mode() -> str:
+    """BENCHMARK_MODE=offline (default) or live; unknown values fall back to offline."""
+    mode = os.getenv('BENCHMARK_MODE', 'offline').strip().lower()
+    return mode if mode in ('offline', 'live') else 'offline'
 
-def _get_benchmark_config():
-    """Get benchmark configuration from environment variables."""
-    mode = _get_benchmark_mode()
+BENCHMARK_MODE = _get_benchmark_mode()
+LIVE_MODE = BENCHMARK_MODE == 'live'
 
-    # Configuration for live mode
-    if mode == 'live':
-        # Live benchmark parameters
-        cfg = {
-            'embedding_provider': os.getenv('BENCHMARK_EMBEDDING_PROVIDER', 'sentence-transformers'),
-            'llm_provider': os.getenv('BENCHMARK_LLM_PROVIDER', 'openai'),
-            'llm_api_key': os.getenv('BENCHMARK_LLM_API_KEY', ''),
-            'llm_api_base': os.getenv('BENCHMARK_LLM_API_BASE', 'https://api.openai.com/v1'),
-            'small_model': os.getenv('BENCHMARK_SMALL_MODEL', 'gpt-4o-mini'),
-            'large_model': os.getenv('BENCHMARK_LARGE_MODEL', 'gpt-4o'),
-            'use_real_provider': True
-        }
-        return mode, cfg
-
-    # Offline configuration
-    else:
-        return 'offline', {
-            'embedding_provider': 'hash',
-            'llm_provider': 'mock',
-            'use_real_provider': False
-        }
-
-# The offline harness intentionally opts into the non-semantic hash fallback.
-mode, cfg = _get_benchmark_config()
-
-# Configure embedding backend based on mode
-if cfg['use_real_provider']:
-    os.environ['EMBEDDING_PROVIDER'] = cfg['embedding_provider']
+# Map BENCHMARK_* overrides onto the application's settings variables *before* settings are loaded.
+# Offline mode deliberately opts into the non-semantic hash embeddings and the mock provider.
+if LIVE_MODE:
+    _LIVE_OVERRIDES = {
+        'EMBEDDING_PROVIDER': ('BENCHMARK_EMBEDDING_PROVIDER', 'sentence-transformers'),
+        'LLM_PROVIDER': ('BENCHMARK_LLM_PROVIDER', 'openai'),
+        'LLM_API_KEY': ('BENCHMARK_LLM_API_KEY', None),
+        'LLM_API_BASE': ('BENCHMARK_LLM_API_BASE', None),
+        'SMALL_MODEL': ('BENCHMARK_SMALL_MODEL', None),
+        'LARGE_MODEL': ('BENCHMARK_LARGE_MODEL', None),
+    }
+    for target, (source, default) in _LIVE_OVERRIDES.items():
+        value = os.getenv(source) or default
+        if value: os.environ[target] = value
 else:
     os.environ['EMBEDDING_PROVIDER'] = 'hash'
+    os.environ['LLM_PROVIDER'] = 'mock'
+get_settings.cache_clear()
 
 WORKLOAD = [
     {'id': 'q1', 'query': 'What is a semantic cache?', 'group': 'simple', 'repeat': False},
@@ -71,14 +55,8 @@ async def run():
     router = ModelRouter()
     output = {}
 
-    # Build a live QueryService only when configured for live mode.
-    live_mode = cfg['use_real_provider']
-    live_provider = None
-    if live_mode:
-        live_provider = Provider()
-        live_cache = SemanticCache()
-        await live_cache.connect()
-        live_query_service = QueryService(cache=live_cache, provider=live_provider)
+    live_mode = LIVE_MODE
+    live_provider = Provider() if live_mode else None
 
     for label, mode in [('A_large_every', 'large'), ('B_small_every', 'small'),
                         ('C_semantic_cache_large_fallback', 'cache_large'),
@@ -109,7 +87,7 @@ async def run():
 
             if not answer:
                 if live_mode:
-                    generated = await live_query_service.provider.generate(q, model)
+                    generated = await live_provider.generate(q, model)
                     answer = generated.answer
                     model = generated.model or model
                 else:
@@ -142,8 +120,6 @@ async def run():
             'model_distribution': chosen, 'cache_precision': None,
             'model_escalation_rate': None, 'answer_correctness': None, 'answer_relevance': None,
             'failure_rate': 0.0, 'note': note}
-    if live_mode:
-        await live_query_service.cache.close()
 
     report = {'title': 'Semantic Cache Router benchmark',
         'generated_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
@@ -159,8 +135,9 @@ async def run():
             'model_escalation': 'not measured; mocked replay does not simulate provider failure/escalation',
             'latency': 'local Python harness wall clock only; not representative of service or API latency'},
         'results': output}
-    target = Path(__file__).resolve().parents[1] / 'data' / 'benchmark_report.json'
-    target.parent.mkdir(exist_ok=True)
+    default_target = Path(__file__).resolve().parents[1] / 'data' / 'benchmark_report.json'
+    target = Path(os.getenv('BENCHMARK_OUTPUT') or default_target)
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2))
     print(json.dumps({'report': str(target), 'summary': {k: {'cache_hits': v['cache_hits'], 'cost': v['estimated_cost_usd']} for k, v in output.items()}}, indent=2))
 if __name__ == '__main__': asyncio.run(run())

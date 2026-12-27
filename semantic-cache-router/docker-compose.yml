@@ -9,8 +9,8 @@ services:
       DATABASE_URL: postgresql+asyncpg://scr:scr_dev_only@postgres:5432/scr
       REDIS_ENABLED: "true"
       REDIS_URL: redis://redis:6379/0
-      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
-      LLM_API_KEY: ${LLM_API_KEY:key_7bnZowGsVlP91fYK}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_API_BASE: ${LLM_API_BASE:-https://api.openai.com/v1}
       SMALL_MODEL: ${SMALL_MODEL:-gpt-4o-mini}
       LARGE_MODEL: ${LARGE_MODEL:-gpt-4o}

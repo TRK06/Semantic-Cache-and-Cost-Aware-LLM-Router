@@ -50,7 +50,7 @@ def test_openai_usage_parser_distinguishes_partial_usage_and_actual_cost():
 @pytest.mark.asyncio
 async def test_missing_provider_usage_is_estimated_and_not_reported_as_actual(monkeypatch):
     import app.llm.provider as provider_module
-    cfg=SimpleNamespace(llm_api_key='key_7bnZowGsVlP91fYK',llm_api_base='https://example.invalid/v1',request_timeout_seconds=3,
+    cfg=SimpleNamespace(llm_api_key='test-key-not-real',llm_api_base='https://example.invalid/v1',request_timeout_seconds=3,
                         estimated_output_tokens=80,llm_temperature=0.0)
     monkeypatch.setattr(provider_module,'get_settings',lambda:cfg)
     class Response:
