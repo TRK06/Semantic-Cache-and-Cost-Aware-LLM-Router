@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 from prometheus_client import generate_latest
 from sqlalchemy import text
@@ -6,7 +6,7 @@ from app.monitoring.metrics import UP
 from app.config import get_settings
 from app.database.connection import session_factory
 from app.services.provider_health import ProviderHealth
-from app.core.security import require_api_key
+from app.core.security import auth_enabled, authenticated_tenant, require_api_key
 
 router=APIRouter()
 
@@ -85,6 +85,11 @@ async def system_health(request: Request) -> dict:
 async def health(request:Request):
     payload=await system_health(request)
     UP.set(1 if payload['status']=='ok' else 0)
+    if auth_enabled():
+        # Load balancers get liveness without a key; component details (provider, Redis errors,
+        # models, cache policy) are only shown to authenticated callers.
+        try: authenticated_tenant(request)
+        except HTTPException: return {'status':payload['status']}
     return payload
 
 @router.get('/api/v1/system/health',dependencies=[Depends(require_api_key)])

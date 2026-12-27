@@ -85,7 +85,9 @@ def _rate_limit_key(request: Request) -> str:
 def _sweep(now: float) -> None:
     """Drop idle buckets so the limiter's memory stays bounded."""
     global _last_sweep
-    if now-_last_sweep<60 and len(_buckets)<_MAX_BUCKETS: return
+    # Sweep once a minute, or once a second while over the cap, so a full table cannot make
+    # every request scan all buckets.
+    if now-_last_sweep<(1 if len(_buckets)>=_MAX_BUCKETS else 60): return
     _last_sweep=now
     for key in [k for k,b in _buckets.items() if not b or b[-1]<now-60]: _buckets.pop(key,None)
 

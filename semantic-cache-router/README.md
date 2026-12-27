@@ -177,7 +177,8 @@ The script prints a plaintext key (give it to the client once) and an `API_KEYS`
 - every `/api/v1` route (and `/api/v1/system/health`) requires `Authorization: Bearer <key>` or `X-API-Key: <key>`, otherwise `401`;
 - the tenant is taken from the key; an `X-Tenant-ID` header naming a different tenant gets `403`;
 - rate limits are counted per authenticated tenant (per client IP when auth is off), so rotating the tenant header cannot bypass them;
-- `/health` and `/metrics` stay public for load balancers and Prometheus.
+- `/health` and `/api/v1/health` stay public but return only `{"status": ...}` without a valid key (full component details with one); `/metrics` stays public for Prometheus, so restrict it at the network level if needed.
+- with auth off, rate limits are per client IP, so clients behind one proxy/NAT share a limit.
 
 Keep real keys and `API_KEYS` values in a local `.env` or a secret manager; never commit them. Set `CORS_ORIGINS` (JSON list) to allow a deployed dashboard origin. For the dashboard, `VITE_API_KEY` in `dashboard/.env.local` sends the key; anything in a browser bundle is visible to its users, so use that only for internal/self-hosted dashboards.
 

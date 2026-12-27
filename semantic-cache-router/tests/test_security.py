@@ -33,8 +33,12 @@ def test_missing_or_invalid_key_is_rejected(auth_enabled):
         assert client.get('/api/v1/cache/stats',headers={'X-API-Key':'wrong'}).status_code==401
         assert client.get('/api/v1/models').status_code==401
         assert client.get('/api/v1/system/health').status_code==401
-        # Liveness stays public for orchestrators and load balancers.
-        assert client.get('/health').status_code==200
+        # Liveness stays public for load balancers, but hides component details without a key.
+        for path in ('/health','/api/v1/health'):
+            public=client.get(path)
+            assert public.status_code==200 and set(public.json())=={'status'}
+            full=client.get(path,headers={'X-API-Key':KEY_A})
+            assert full.status_code==200 and 'components' in full.json()
 
 
 def test_key_binds_tenant_and_blocks_impersonation(auth_enabled):
@@ -76,3 +80,13 @@ def test_api_keys_setting_rejects_plaintext_keys():
         Settings(api_keys={hash_api_key('k'):'bad tenant!'})
     upper=hash_api_key('k').upper()
     assert Settings(api_keys={upper:'tenant-a'}).api_keys=={upper.lower():'tenant-a'}
+
+
+def test_sweep_is_throttled_when_bucket_table_is_full(monkeypatch):
+    monkeypatch.setattr(security,'_MAX_BUCKETS',2)
+    for i in range(3): security._buckets[f'ip:busy-{i}'].append(1000.0)
+    monkeypatch.setattr(security,'_last_sweep',999.9)
+    security._sweep(1000.0)  # within a second of the last sweep: skipped
+    assert len(security._buckets)==3
+    security._sweep(1001.0)  # active buckets survive a real sweep
+    assert len(security._buckets)==3 and security._last_sweep==1001.0
