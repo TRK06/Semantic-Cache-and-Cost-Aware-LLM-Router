@@ -54,6 +54,7 @@ async def test_missing_provider_usage_is_estimated_and_not_reported_as_actual(mo
                         estimated_output_tokens=80,llm_temperature=0.0)
     monkeypatch.setattr(provider_module,'get_settings',lambda:cfg)
     class Response:
+        status_code=200
         def raise_for_status(self): pass
         def json(self): return {'model':'gpt-4o-mini-2026-01-01','choices':[{'message':{'content':'A response'}}]}
     class Client:

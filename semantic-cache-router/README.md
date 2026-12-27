@@ -97,7 +97,19 @@ Open `http://localhost:5173`. The workspace includes Chat, Dashboard, Usage & Co
 
 The backend permits local Vite origins (`5173`) and preview origins (`4173`) by default. Chat context is built and persisted by the backend; the browser never needs provider API keys.
 
-### Real provider (optional)
+### Getting real answers (connect a model)
+
+With the default `LLM_PROVIDER=mock` the app runs offline in **demo mode**: routing, cost and cache telemetry are real, but replies are placeholders, never real answers. The chat shows a banner while in demo mode. To get answers to your questions, connect a model in the backend `.env` (never commit it) and restart the API:
+
+| Option | Settings |
+| --- | --- |
+| OpenAI | `LLM_PROVIDER=openai`, `LLM_API_KEY=<your key>`, `SMALL_MODEL=gpt-4o-mini`, `LARGE_MODEL=gpt-4o` |
+| Any OpenAI-compatible service (Groq, OpenRouter, Together, Azure-compatible gateways, …) | `LLM_PROVIDER=openai`, `LLM_API_BASE=<service /v1 URL>`, `LLM_API_KEY=<key>`, model IDs that service offers, and its prices |
+| Free local model with [Ollama](https://ollama.com) | `ollama pull llama3.2`, then `LLM_PROVIDER=openai`, `LLM_API_BASE=http://localhost:11434/v1`, `SMALL_MODEL=llama3.2`, `LARGE_MODEL=llama3.2` (no key needed for local servers; from Docker use `http://host.docker.internal:11434/v1`) |
+
+There is no silent fallback to placeholder answers. If the key is missing or rejected, or the server can't be reached, the chat shows a clear error, `/query` returns `503` with `code` `provider_not_configured` or `provider_unavailable`, and System Health reports the problem.
+
+### Real provider details
 
 Configure `LLM_PROVIDER=openai`, `LLM_API_KEY`, and `LLM_API_BASE` in a local `.env`; never commit it. Choose `SMALL_MODEL` and `LARGE_MODEL` names and set current input/output prices per million tokens with a `PRICING_VERSION`; configure exact provider deployment IDs in `MODEL_PRICE_ALIASES` when needed. The adapter expects an OpenAI-compatible `/chat/completions` endpoint. Provider model IDs and token usage are preserved; missing usage is estimated and labeled. Unknown requested models raise rather than returning zero; an unrecognized returned provider ID is costed at the highest configured input and output rates and labeled with conservative pricing provenance. Actual cost remains null unless the provider explicitly supplies a USD-named amount.
 

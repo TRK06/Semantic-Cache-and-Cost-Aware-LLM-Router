@@ -14,7 +14,7 @@ from app.cache.semantic_cache import SemanticCache
 from app.config import get_settings
 from app.monitoring.metrics import (REQUESTS,LATENCY,CACHE_HITS,
     BUDGET_RECONCILIATION_FAILURES)
-from app.core.exceptions import BudgetExceededError, CoalescingTimeoutError
+from app.core.exceptions import BudgetExceededError, CoalescingTimeoutError, ProviderError
 from app.cache.semantic_cache import default_generation_config
 from app.services.budget_ledger import BudgetLedger
 from app.services.budget_policy import BudgetPolicy
@@ -39,6 +39,8 @@ def _conversation_error(exc: Exception):
             'message':str(exc),'limit_usd':exc.limit_usd,'minimum_estimated_cost_usd':exc.minimum_estimated_cost_usd})
     if isinstance(exc,CoalescingTimeoutError):
         return HTTPException(status_code=503,detail={'code':'coalescing_timeout','message':str(exc)})
+    if isinstance(exc,ProviderError):
+        return HTTPException(status_code=503,detail={'code':exc.code,'message':str(exc)})
     if isinstance(exc,ValueError):
         return HTTPException(status_code=422,detail=str(exc))
     return HTTPException(status_code=502,detail='Upstream generation failed; request was recorded safely')
@@ -53,6 +55,9 @@ async def query(body:QueryRequest, service:QueryService=Depends(get_service), te
     except CoalescingTimeoutError as e:
         REQUESTS.labels(status='coalescing_timeout',cache='miss').inc()
         raise HTTPException(status_code=503,detail={'code':'coalescing_timeout','message':str(e)})
+    except ProviderError as e:
+        REQUESTS.labels(status='provider_error',cache='miss').inc()
+        raise HTTPException(status_code=503,detail={'code':e.code,'message':str(e)})
     except ValueError as e:
         REQUESTS.labels(status='invalid',cache='none').inc()
         raise HTTPException(status_code=422,detail=str(e))

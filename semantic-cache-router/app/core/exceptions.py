@@ -12,3 +12,12 @@ class CoalescingTimeoutError(TimeoutError):
     def __init__(self, timeout_seconds: float):
         self.timeout_seconds=float(timeout_seconds)
         super().__init__(f'Waited {timeout_seconds:g}s for an identical in-flight request')
+
+
+class ProviderError(RuntimeError):
+    """The LLM provider could not produce an answer. ``code`` and the message are safe to show users."""
+    code='provider_unavailable'
+
+class ProviderConfigurationError(ProviderError):
+    """The provider is selected but not usable as configured (missing/rejected key, unknown model)."""
+    code='provider_not_configured'

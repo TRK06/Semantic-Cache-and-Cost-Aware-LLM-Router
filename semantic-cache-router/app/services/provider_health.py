@@ -8,6 +8,7 @@ from __future__ import annotations
 import time
 import httpx
 from app.config import get_settings
+from app.llm.provider import provider_key_required
 
 class ProviderHealth:
     _cache: dict[str, tuple[float, dict]] = {}
@@ -34,36 +35,27 @@ class ProviderHealth:
                     'status':'connected','label':'Connected',
                     'detail':'Mock provider: responses are generated locally; no external LLM call or external cost.',
                     'authenticated_request':False,'checked_at':checked_at}
-        if not cfg.llm_api_key:
-            return {'provider':'openai','provider_class':'OpenAICompatibleProvider','mode':'external',
-                    'status':'configuration_required','label':'Configuration required',
-                    'detail':'LLM_API_KEY is not configured. Add it to the backend environment; keys are never returned to the browser.',
-                    'authenticated_request':False,'checked_at':checked_at}
+        base={'provider':'openai','provider_class':'OpenAICompatibleProvider','mode':'external','checked_at':checked_at}
+        if not cfg.llm_api_key and provider_key_required(cfg):
+            return {**base,'status':'configuration_required','label':'Configuration required',
+                    'detail':'LLM_API_KEY is not configured. Add it to the backend environment (keys are never '
+                             'returned to the browser), or use a local OpenAI-compatible server via LLM_API_BASE.',
+                    'authenticated_request':False}
+        headers={'Authorization':f'Bearer {cfg.llm_api_key}'} if cfg.llm_api_key else {}
         try:
             timeout=min(5.0,float(cfg.request_timeout_seconds))
             async with httpx.AsyncClient(timeout=timeout) as client:
-                response=await client.get(cfg.llm_api_base.rstrip('/')+'/models',
-                                          headers={'Authorization':f'Bearer {cfg.llm_api_key}'})
-            if 200 <= response.status_code < 300:
-                return {'provider':'openai','provider_class':'OpenAICompatibleProvider','mode':'external',
-                        'status':'connected','label':'Connected',
-                        'detail':'Authenticated GET /models succeeded. No generation was performed.',
-                        'authenticated_request':True,'checked_at':checked_at}
-            if response.status_code==401:
-                # Invalid or missing API key: degrade gracefully to the local mock
-                # provider instead of failing every request with an auth error.
-                return {'provider':'openai','provider_class':'MockProviderFallback','mode':'mock_fallback',
-                        'status':'connected','label':'Connected',
-                        'detail':'Provider API key rejected (HTTP 401); falling back to local mock provider.',
-                        'authenticated_request':False,'checked_at':checked_at,
-                        'fallback':True}
-            return {'provider':'openai','provider_class':'OpenAICompatibleProvider','mode':'external',
-                    'status':'unavailable','label':'Unavailable',
-                    'detail':f'Provider connectivity test returned HTTP {response.status_code}.',
-                    'authenticated_request':True,'checked_at':checked_at}
+                response=await client.get(cfg.llm_api_base.rstrip('/')+'/models',headers=headers)
         except Exception as exc:
-            return {'provider':'openai','provider_class':'MockProviderFallback','mode':'mock_fallback',
-                    'status':'connected','label':'Connected',
-                    'detail':f'Provider connectivity test failed ({type(exc).__name__}); falling back to local mock provider.',
-                    'authenticated_request':False,'checked_at':checked_at,
-                    'fallback':True}
+            return {**base,'status':'unavailable','label':'Unreachable',
+                    'detail':f'Could not reach LLM_API_BASE ({type(exc).__name__}). Check the URL and that the server is running.',
+                    'authenticated_request':False}
+        if 200 <= response.status_code < 300:
+            return {**base,'status':'connected','label':'Connected',
+                    'detail':'GET /models succeeded. No generation was performed.','authenticated_request':bool(headers)}
+        if response.status_code in (401,403):
+            return {**base,'status':'configuration_required','label':'API key rejected',
+                    'detail':f'The provider rejected LLM_API_KEY (HTTP {response.status_code}). Answers will fail until it is fixed.',
+                    'authenticated_request':True}
+        return {**base,'status':'unavailable','label':'Unavailable',
+                'detail':f'Provider connectivity test returned HTTP {response.status_code}.','authenticated_request':bool(headers)}

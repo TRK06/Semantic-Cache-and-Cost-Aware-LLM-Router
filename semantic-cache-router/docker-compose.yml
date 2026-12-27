@@ -5,6 +5,8 @@ services:
       args:
         INSTALL_EMBEDDINGS: ${INSTALL_EMBEDDINGS:-true}
     ports: ["8000:8000"]
+    # Lets the API reach a model server on the host (e.g. Ollama) at http://host.docker.internal:11434/v1 on Linux too.
+    extra_hosts: ["host.docker.internal:host-gateway"]
     environment:
       DATABASE_URL: postgresql+asyncpg://scr:scr_dev_only@postgres:5432/scr
       REDIS_ENABLED: "true"
