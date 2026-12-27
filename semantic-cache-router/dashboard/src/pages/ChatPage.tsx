@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowUp, Bot, ChevronDown, CircleStop, Copy, Info, RefreshCw, Sparkles, User, Zap,
 } from 'lucide-react';
-import { api, ApiError } from '../api/client';
+import { api, ApiError, type StreamEvent } from '../api/client';
 import type { ChatMessage, ConversationDetail, Execution, Quality, RoutingStrategy, SendMessageInput } from '../api/types';
 import { useChatPreferences } from '../prefs';
 import { navigate } from '../router';
@@ -166,6 +166,12 @@ function ProviderNotice() {
 export function ChatPage({conversationId}: {conversationId: string | null}) {
   const queryClient=useQueryClient();
   const [pendingQuery,setPendingQuery]=useState<string | null>(null);
+  const [live,setLive]=useState<{text: string;model: string | null}>({text:'',model:null});
+  const onStreamEvent=(event: StreamEvent) => {
+    if (event.type==='token') setLive((current) => ({...current,text:current.text+event.text}));
+    else if (event.type==='model') setLive((current) => ({...current,model:event.model}));
+    else if (event.type==='reset') setLive((current) => ({...current,text:''}));
+  };
   const [error,setError]=useState<string | null>(null);
   const [cancelled,setCancelled]=useState(false);
   const [inspect,setInspect]=useState<{requestId: string | null;execution?: Execution | null;at?: string | null} | null>(null);
@@ -192,8 +198,8 @@ export function ChatPage({conversationId}: {conversationId: string | null}) {
   };
 
   const existingMutation=useMutation({
-    mutationFn: ({id,input,signal}: {id: string;input: SendMessageInput;signal: AbortSignal}) => api.conversations.send(id,input,signal),
-    onMutate: ({input}) => { setError(null); setCancelled(false); setPendingQuery(input.query); },
+    mutationFn: ({id,input,signal}: {id: string;input: SendMessageInput;signal: AbortSignal}) => api.conversations.stream(id,input,onStreamEvent,signal),
+    onMutate: ({input}) => { setError(null); setCancelled(false); setPendingQuery(input.query); setLive({text:'',model:null}); },
     onSuccess: (response,{id}) => {
       setPendingQuery(null);
       queryClient.setQueryData<ConversationDetail>(['conversation',id],(old) => {
@@ -213,12 +219,15 @@ export function ChatPage({conversationId}: {conversationId: string | null}) {
       queryClient.invalidateQueries({queryKey:['conversation',id]});
       invalidateShared();
     },
-    onSettled: () => { controllerRef.current=null; },
+    onSettled: () => { controllerRef.current=null; setLive({text:'',model:null}); },
   });
 
   const newMutation=useMutation({
-    mutationFn: ({input,signal}: {input: SendMessageInput;signal: AbortSignal}) => api.conversations.sendNew(input,signal),
-    onMutate: ({input}) => { setError(null); setCancelled(false); setPendingQuery(input.query); },
+    mutationFn: async ({input,signal}: {input: SendMessageInput;signal: AbortSignal}) => {
+      const conversation=await api.conversations.create();
+      return api.conversations.stream(conversation.id,input,onStreamEvent,signal);
+    },
+    onMutate: ({input}) => { setError(null); setCancelled(false); setPendingQuery(input.query); setLive({text:'',model:null}); },
     onSuccess: (response) => {
       setPendingQuery(null);
       const detail: ConversationDetail={...response.conversation,messages:[response.user_message,response.assistant_message]};
@@ -232,13 +241,13 @@ export function ChatPage({conversationId}: {conversationId: string | null}) {
       setError(mutationError instanceof Error ? mutationError.message : 'The request failed.');
       invalidateShared();
     },
-    onSettled: () => { controllerRef.current=null; },
+    onSettled: () => { controllerRef.current=null; setLive({text:'',model:null}); },
   });
 
   useEffect(() => {
     const node=scrollRef.current;
     if (node) node.scrollTo({top:node.scrollHeight,behavior:'smooth'});
-  },[conversationQuery.data?.messages.length,pendingQuery]);
+  },[conversationQuery.data?.messages.length,pendingQuery,live.text.length]);
 
   useEffect(() => { setError(null); setCancelled(false); setPendingQuery(null); },[conversationId]);
 
@@ -278,7 +287,7 @@ export function ChatPage({conversationId}: {conversationId: string | null}) {
     <ProviderNotice />
 
     <div className="chat-scroll" ref={scrollRef}>
-      {!conversationId && messages.length===0 ? <div className="welcome">
+      {!conversationId && messages.length===0 && !pendingQuery ? <div className="welcome">
         <div className="welcome-mark"><Sparkles size={24} /></div>
         <h2>How can I help you today?</h2>
         <p>Your question goes to the real FastAPI backend. Use “How was this answered?” under a response to inspect routing, cache and usage telemetry.</p>
@@ -301,9 +310,13 @@ export function ChatPage({conversationId}: {conversationId: string | null}) {
           <article className="message-row user pending-message"><div className="message-avatar"><User size={15} /></div>
             <div className="message-column"><div className="message-bubble"><p className="user-text">{pendingQuery}</p></div></div></article>
           <article className="message-row assistant"><div className="message-avatar"><Sparkles size={16} /></div>
-            <div className="message-column"><div className="message-bubble typing-bubble" aria-label="Generating response">
-              <span /><span /><span /><small>Routing and generating…</small>
-            </div></div></article>
+            <div className="message-column">{live.text
+              ? <div className="message-bubble streaming-bubble" aria-live="polite"><Markdown content={live.text} /><span className="stream-cursor" aria-hidden="true" /></div>
+              : <div className="message-bubble typing-bubble" aria-label="Generating response">
+                  <span /><span /><span /><small>{live.model ? `Routed to ${live.model} · generating…` : 'Routing and generating…'}</small>
+                </div>}
+              {live.text && live.model && <div className="assistant-meta-line"><span className="assistant-meta-item">{live.model}</span><span className="assistant-meta-item">streaming…</span></div>}
+            </div></article>
         </>}
       </div>}
 

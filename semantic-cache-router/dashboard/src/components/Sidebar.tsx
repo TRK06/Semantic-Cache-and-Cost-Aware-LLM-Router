@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
-  ChevronLeft, ChevronRight, Cpu, Database, HeartPulse, History, LayoutDashboard, MessageSquare,
+  ChevronLeft, ChevronRight, Cpu, Database, GitCompareArrows, HeartPulse, History, LayoutDashboard, MessageSquare,
   MessageSquarePlus, MoreHorizontal, Moon, Pencil, PiggyBank, Search, Settings, Sun, Trash2, Wallet, X,
 } from 'lucide-react';
 import { api, ApiError } from '../api/client';
@@ -16,6 +16,7 @@ const sections=[
     items: [
       {key:'new',label:'New Chat',icon:MessageSquarePlus,path:'/chat'},
       {key:'history',label:'Conversation History',icon:History,path:'/chat'},
+      {key:'compare',label:'Compare Models',icon:GitCompareArrows,path:'/compare'},
     ],
   },
   {

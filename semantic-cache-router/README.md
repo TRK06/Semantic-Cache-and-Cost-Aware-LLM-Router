@@ -12,6 +12,9 @@ A production application may send repetitive or simple queries to an expensive, 
 
 ## Features
 
+- **Live streaming answers:** chat replies type out token by token over Server-Sent Events from any OpenAI-compatible provider (including Ollama), with the routed model shown while it writes. If the first model fails mid-answer, the partial text is discarded and the fallback model's answer streams in its place.
+- **Compare Models page:** one question answered by every configured model side by side, with cost, latency, tokens and the percentage saved by the cheaper model. Every call is budgeted and recorded like any other request.
+- **Savings dashboard:** headline estimated savings against always using the large model, split into cache savings and cheaper-routing savings, plus a cumulative savings chart with hover details and a data-table view.
 - FastAPI REST API with Pydantic validation, Swagger at `/docs`, health and Prometheus endpoints.
 - Sentence Transformers (`sentence-transformers/all-MiniLM-L6-v2`) is the recommended/default semantic backend. Deterministic feature hashing is available only when explicitly selected with `EMBEDDING_PROVIDER=hash`; it is an offline/test fallback, not a semantic model.
 - In-memory development cache and optional Redis Stack / RediSearch HNSW vector index; exact lookup remains available without embeddings, while experimental cosine-based reuse is opt-in.

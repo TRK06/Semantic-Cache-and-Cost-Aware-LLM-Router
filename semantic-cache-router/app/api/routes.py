@@ -1,8 +1,11 @@
-import json
+import asyncio, json
 from collections import defaultdict
 from pathlib import Path
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, Request, HTTPException, Query
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import StreamingResponse
+from app.llm.streaming import token_sink
 from sqlalchemy import select, func
 from app.schemas.request import QueryRequest, CacheSearchRequest
 from app.services.query_service import QueryService
@@ -21,6 +24,8 @@ from app.services.budget_policy import BudgetPolicy
 from app.services.conversation_service import ConversationService, ConversationNotFound
 from app.services.request_reader import list_requests, get_request, request_filter_options, request_payload
 from app.services.provider_health import ProviderHealth
+from app.services.compare_service import compare_models
+from app.schemas.request import CompareRequest
 from app.schemas.conversation import ConversationCreate, ConversationRename, ChatMessageRequest, BudgetConfigUpdate
 
 router=APIRouter(prefix='/api/v1',dependencies=[Depends(require_api_key)])
@@ -139,6 +144,55 @@ async def add_conversation_message(conversation_id:str, body:ChatMessageRequest,
     return result
 
 # ---------------------------- Request history ----------------------------
+# Background generations keep running if the browser disconnects, so the answer is still stored.
+_stream_tasks: set[asyncio.Task]=set()
+
+def _sse(event: str, data) -> str:
+    return f'event: {event}\ndata: {json.dumps(jsonable_encoder(data),ensure_ascii=False)}\n\n'
+
+@router.post('/conversations/{conversation_id}/messages/stream',dependencies=[Depends(rate_limit)])
+async def stream_conversation_message(conversation_id:str, body:ChatMessageRequest,
+                                      service:ConversationService=Depends(get_conversations),
+                                      tenant:str=Depends(tenant_id)):
+    """Server-Sent Events: ``model`` (chosen model), ``token`` (text delta), ``reset`` (discard partial
+    text before a fallback), then exactly one ``done`` (same payload as the non-streaming endpoint) or
+    ``error`` (``status`` plus the same ``detail`` the non-streaming endpoint would return)."""
+    try: await service.get(tenant,conversation_id)
+    except ConversationNotFound: raise HTTPException(status_code=404,detail='Conversation not found')
+    queue: asyncio.Queue=asyncio.Queue()
+
+    async def generate():
+        with token_sink(queue.put_nowait):
+            try:
+                result=await service.add_message(tenant,conversation_id,body)
+                REQUESTS.labels(status='success',cache='hit' if result['execution'].get('cache_hit') else 'miss').inc()
+                queue.put_nowait({'type':'done','data':result})
+            except ConversationNotFound:
+                queue.put_nowait({'type':'error','status':404,'detail':'Conversation not found'})
+            except Exception as exc:
+                error=_conversation_error(exc)
+                queue.put_nowait({'type':'error','status':error.status_code,'detail':error.detail})
+
+    task=asyncio.create_task(generate()); _stream_tasks.add(task); task.add_done_callback(_stream_tasks.discard)
+
+    async def events():
+        while True:
+            event=await queue.get()
+            kind=event.pop('type')
+            if kind=='done': yield _sse('done',event['data']); return
+            if kind=='error': yield _sse('error',event); return
+            yield _sse(kind,event)
+
+    return StreamingResponse(events(),media_type='text/event-stream',
+                             headers={'Cache-Control':'no-cache','X-Accel-Buffering':'no'})
+
+@router.post('/compare',dependencies=[Depends(rate_limit)])
+async def compare(body:CompareRequest, service:QueryService=Depends(get_service), tenant:str=Depends(tenant_id)):
+    """Answer one question with each configured model; every call is budgeted and recorded as usual."""
+    if len(body.query)>get_settings().request_max_chars:
+        raise HTTPException(status_code=422,detail='Query exceeds configured size limit')
+    return await compare_models(service,body.query,tenant)
+
 @router.get('/requests/options')
 async def request_options(tenant:str=Depends(tenant_id)):
     return await request_filter_options(tenant)
@@ -284,7 +338,10 @@ async def analytics(request:Request,tenant:str=Depends(tenant_id)):
         bucket['requests']+=1; bucket['cache_hits']+=int(r.cache_hit); bucket['latencies'].append(r.total_ms); bucket['estimated_cost_usd']+=r.estimated_cost_usd
         day=(r.timestamp.date().isoformat())
         daily=days.setdefault(day,{'date':day,'requests':0,'cache_hits':0,'latencies':[],'estimated_cost_usd':0.0,
-            'input_tokens':0,'output_tokens':0})
+            'input_tokens':0,'output_tokens':0,'estimated_savings_usd':0.0,'cache_savings_usd':0.0,'routing_savings_usd':0.0})
+        saved=float(r.estimated_savings_usd or 0.0)
+        daily['estimated_savings_usd']+=saved
+        daily['cache_savings_usd' if r.cache_hit else 'routing_savings_usd']+=saved
         daily['requests']+=1; daily['cache_hits']+=int(r.cache_hit); daily['latencies'].append(r.total_ms)
         daily['estimated_cost_usd']+=r.estimated_cost_usd; daily['input_tokens']+=int(r.input_tokens or 0)
         daily['output_tokens']+=int(r.output_tokens or 0)
@@ -310,7 +367,15 @@ async def analytics(request:Request,tenant:str=Depends(tenant_id)):
         'entries':cache_stats.get('entries',0),'backend':('redis' if cache_stats.get('redis_available') else 'in_process'),
         'redis_state':cache_stats.get('redis_state'),'scope':cache_stats.get('statistics_scope'),
         'semantic_cache_policy':cache_stats.get('semantic_cache_policy')}
-    return {'total_requests':len(rows),'successful_requests':len(successful),'failed_requests':len(rows)-len(successful),
+    total_cost=sum(r.estimated_cost_usd for r in llm)
+    cache_savings=sum(float(r.estimated_savings_usd or 0.0) for r in hits)
+    routing_savings=sum(float(r.estimated_savings_usd or 0.0) for r in llm)
+    baseline_cost=total_cost+cache_savings+routing_savings
+    savings_summary={'baseline_model':get_settings().large_model,'baseline_cost_usd':baseline_cost,
+        'actual_estimated_cost_usd':total_cost,'total_savings_usd':cache_savings+routing_savings,
+        'cache_savings_usd':cache_savings,'routing_savings_usd':routing_savings,
+        'savings_percent':100*(cache_savings+routing_savings)/baseline_cost if baseline_cost>0 else 0.0}
+    return {'savings':savings_summary,'total_requests':len(rows),'successful_requests':len(successful),'failed_requests':len(rows)-len(successful),
         'status_counts':dict(status_counts),'total_llm_cost_usd':sum(r.estimated_cost_usd for r in llm),
         'estimated_cost_usd':sum(r.estimated_cost_usd for r in llm),'actual_cost_usd':sum(actual) if actual else None,
         'actual_cost_coverage_requests':len(actual),'estimated_savings_usd':sum(r.estimated_savings_usd for r in successful),

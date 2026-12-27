@@ -1,5 +1,5 @@
 import type {
-  Analytics, BudgetData, CacheEntryList, CachePolicy, CacheSearchResult, CacheStats, ChatResponse,
+  Analytics, BudgetData, CompareResponse, CacheEntryList, CachePolicy, CacheSearchResult, CacheStats, ChatResponse,
   ConversationDetail, ConversationList, ConversationSummary, HealthComponent, Metrics, ProviderHealth,
   ProviderInfo, Quality, RequestFilters, RequestList, RequestOptions, RequestRecord, RoutingStrategy,
   SendMessageInput, SystemHealth, SystemInfo,
@@ -96,6 +96,62 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, timeou
   }
 }
 
+export type StreamEvent =
+  | {type:'model';model:string;attempt:number}
+  | {type:'token';text:string}
+  | {type:'reset';reason:string};
+
+/** POST that consumes Server-Sent Events; resolves with the `done` payload, rejects with ApiError. */
+export async function streamRequest<T>(path: string, body: unknown, onEvent: (event: StreamEvent) => void, signal?: AbortSignal): Promise<T> {
+  let response: Response;
+  try {
+    response=await fetch(`${API_BASE}${path}`,{
+      method:'POST',signal,body:JSON.stringify(body),
+      headers:{Accept:'text/event-stream','Content-Type':'application/json','X-Tenant-ID':TENANT_ID,
+        ...(API_KEY ? {'X-API-Key': API_KEY} : {})},
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name==='AbortError') throw new ApiError('Request cancelled.',0,error.message);
+    throw new ApiError(`Cannot reach backend at ${API_BASE}. Make sure the FastAPI server is running (uvicorn app.main:app --reload).`,0);
+  }
+  if (!response.ok || !response.body) {
+    let detail: unknown=null;
+    try { const payload=await response.json(); detail=payload?.detail ?? payload; } catch { /* non-JSON error body */ }
+    throw new ApiError(readableDetail(detail) || `Request failed (${response.status})`,response.status,detail);
+  }
+  const reader=response.body.getReader();
+  const decoder=new TextDecoder();
+  let buffer='';
+  try {
+    for (;;) {
+      const {value,done}=await reader.read();
+      if (done) break;
+      buffer+=decoder.decode(value,{stream:true});
+      let boundary;
+      while ((boundary=buffer.indexOf('\n\n'))>=0) {
+        const block=buffer.slice(0,boundary); buffer=buffer.slice(boundary+2);
+        let event='message'; const data: string[]=[];
+        for (const line of block.split('\n')) {
+          if (line.startsWith('event:')) event=line.slice(6).trim();
+          else if (line.startsWith('data:')) data.push(line.slice(5).replace(/^ /,''));
+        }
+        if (!data.length) continue;
+        const payload=JSON.parse(data.join('\n'));
+        if (event==='done') return payload as T;
+        if (event==='error') throw new ApiError(readableDetail(payload.detail) || 'The request failed.',payload.status ?? 500,payload.detail);
+        onEvent({type:event,...payload} as StreamEvent);
+      }
+    }
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    if (error instanceof DOMException && error.name==='AbortError') throw new ApiError('Request cancelled.',0,error.message);
+    throw new ApiError(error instanceof Error ? error.message : 'The stream was interrupted.',0);
+  } finally {
+    reader.releaseLock();
+  }
+  throw new ApiError('The stream ended before the answer was complete.',0);
+}
+
 function queryString(params: Record<string, unknown>): string {
   const search=new URLSearchParams();
   for (const [key,value] of Object.entries(params)) {
@@ -124,12 +180,18 @@ export const api={
       }),
       signal,
     },120_000),
+    stream: (id: string,input: SendMessageInput,onEvent: (event: StreamEvent) => void,signal?: AbortSignal) =>
+      streamRequest<ChatResponse>(`/conversations/${encodeURIComponent(id)}/messages/stream`,{
+        query:input.query,quality:input.quality,routing_strategy:input.routing_strategy,
+        use_cache:input.use_cache,max_cost_usd:input.max_cost_usd ?? null,
+      },onEvent,signal),
     sendNew: async (input: SendMessageInput,signal?: AbortSignal) => {
       const conversation=await api.conversations.create();
       const response=await api.conversations.send(conversation.id,input,signal);
       return response;
     },
   },
+  compare: (query: string,signal?: AbortSignal) => apiRequest<CompareResponse>('/compare',{method:'POST',body:JSON.stringify({query}),signal},120_000),
   requests: {
     list: (filters: RequestFilters) => apiRequest<RequestList>(`/requests${queryString({...filters})}`),
     get: (id: string) => apiRequest<RequestRecord>(`/requests/${encodeURIComponent(id)}`),

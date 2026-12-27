@@ -16,10 +16,11 @@ const CachePage=lazy(() => import('./pages/CachePage').then((m) => ({default:m.C
 const ModelsPage=lazy(() => import('./pages/ModelsPage').then((m) => ({default:m.ModelsPage})));
 const BudgetPage=lazy(() => import('./pages/BudgetPage').then((m) => ({default:m.BudgetPage})));
 const HealthPage=lazy(() => import('./pages/HealthPage').then((m) => ({default:m.HealthPage})));
+const ComparePage=lazy(() => import('./pages/ComparePage').then((m) => ({default:m.ComparePage})));
 const SettingsPage=lazy(() => import('./pages/SettingsPage').then((m) => ({default:m.SettingsPage})));
 
 const pageTitles: Record<string,string>={
-  chat:'Chat',dashboard:'Dashboard',usage:'Usage & Costs',requests:'Request History',cache:'Cache Manager',
+  chat:'Chat',compare:'Compare Models',dashboard:'Dashboard',usage:'Usage & Costs',requests:'Request History',cache:'Cache Manager',
   models:'Model & Provider Manager',budget:'Budget Manager',health:'System Health',settings:'Settings',
 };
 
@@ -50,6 +51,7 @@ function App() {
     case 'budget': content=<BudgetPage />; break;
     case 'health': content=<HealthPage />; break;
     case 'settings': content=<SettingsPage />; break;
+    case 'compare': content=<ComparePage />; break;
     case 'chat': content=<ChatPage conversationId={route.id} />; break;
     default: content=<div className="page"><div className="card"><h1>Page not found</h1><p>The requested section does not exist.</p><button type="button" className="btn btn-primary" onClick={() => navigate('/chat')}>Return to chat</button></div></div>;
   }

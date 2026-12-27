@@ -1,9 +1,10 @@
-import asyncio, httpx, math, re
+import asyncio, httpx, json, math, re, time
 from urllib.parse import urlparse
 from dataclasses import dataclass
 from app.config import get_settings
 from app.llm.cost_calculator import estimate_tokens
 from app.core.exceptions import ProviderConfigurationError, ProviderError
+from app.llm.streaming import emit, streaming_enabled
 
 @dataclass
 class LLMResult:
@@ -47,6 +48,9 @@ class MockProvider:
     async def generate(self, query: str, model: str) -> LLMResult:
         await asyncio.sleep(0.005)
         answer=_mock_answer_for(query)
+        if streaming_enabled():
+            for piece in re.findall(r'\S+\s*|\s+',answer):
+                emit({'type':'token','text':piece}); await asyncio.sleep(0.012)
         return LLMResult(answer,model,estimate_tokens(query,model),estimate_tokens(answer,model),5.0,
                          requested_model=model,usage_source='estimated',provider_model=model)
 
@@ -71,25 +75,8 @@ class OpenAICompatibleProvider:
             except (TypeError,ValueError): pass
         return None
 
-    async def generate(self, query: str, model: str) -> LLMResult:
-        cfg=get_settings()
-        if not cfg.llm_api_key and provider_key_required(cfg):
-            raise ProviderConfigurationError('LLM_API_KEY is not set. Add it to the backend .env (or use a local '
-                'OpenAI-compatible server such as Ollama via LLM_API_BASE) and restart the API.')
-        import time
-        start=time.perf_counter()
-        payload={'model':model,'messages':[{'role':'user','content':query}],
-                 'max_tokens':cfg.estimated_output_tokens,'temperature':cfg.llm_temperature}
-        headers={'Authorization':f'Bearer {cfg.llm_api_key}'} if cfg.llm_api_key else {}
-        try:
-            async with httpx.AsyncClient(timeout=cfg.request_timeout_seconds) as client:
-                response=await client.post(cfg.llm_api_base.rstrip('/')+'/chat/completions',headers=headers,json=payload)
-        except httpx.TimeoutException as exc:
-            raise ProviderError(f'The LLM provider did not respond within {cfg.request_timeout_seconds:g}s.') from exc
-        except httpx.HTTPError as exc:
-            raise ProviderError(f'Could not reach the LLM provider at LLM_API_BASE ({type(exc).__name__}). '
-                'Check the URL and that the server is running.') from exc
-        status=response.status_code
+    @staticmethod
+    def _raise_for_status(status: int, model: str) -> None:
         if status in (401,403):
             raise ProviderConfigurationError(f'The LLM provider rejected the API key (HTTP {status}). Check LLM_API_KEY.')
         if status==404:
@@ -99,11 +86,66 @@ class OpenAICompatibleProvider:
             raise ProviderError('The LLM provider is rate limiting or out of quota (HTTP 429). Try again later or check your plan.')
         if status>=400:
             raise ProviderError(f'The LLM provider returned HTTP {status}.')
-        try:
-            data=response.json()
-            answer=data['choices'][0]['message']['content'] or ''
-        except (ValueError,KeyError,IndexError,TypeError) as exc:
+
+    @staticmethod
+    def _answer_from(data) -> str:
+        try: return data['choices'][0]['message']['content'] or ''
+        except (KeyError,IndexError,TypeError) as exc:
             raise ProviderError('The LLM provider returned a response without an answer.') from exc
+
+    async def _stream(self, client, url, headers, payload, model):
+        """Read an OpenAI-style SSE stream, emitting text deltas; returns a non-streaming-shaped dict."""
+        payload={**payload,'stream':True,'stream_options':{'include_usage':True}}
+        parts=[]; usage={}; returned_model=None; extra={}
+        async with client.stream('POST',url,headers=headers,json=payload) as response:
+            if response.status_code>=400:
+                await response.aread(); self._raise_for_status(response.status_code,model)
+            if 'text/event-stream' not in response.headers.get('content-type',''):
+                # Server ignored stream=true: treat the body as a normal completion.
+                data=json.loads(await response.aread()); answer=self._answer_from(data)
+                if answer: emit({'type':'token','text':answer})
+                return data
+            async for line in response.aiter_lines():
+                if not line.startswith('data:'): continue
+                chunk=line[5:].strip()
+                if not chunk or chunk=='[DONE]': continue
+                try: event=json.loads(chunk)
+                except ValueError: continue
+                returned_model=event.get('model') or returned_model
+                if event.get('usage'): usage=event['usage']
+                for key in ('cost_usd','actual_cost_usd'):
+                    if key in event: extra[key]=event[key]
+                for choice in event.get('choices') or []:
+                    text=(choice.get('delta') or {}).get('content')
+                    if text: parts.append(text); emit({'type':'token','text':text})
+        return {'model':returned_model or model,'usage':usage,**extra,
+                'choices':[{'message':{'content':''.join(parts)}}]}
+
+    async def generate(self, query: str, model: str) -> LLMResult:
+        cfg=get_settings()
+        if not cfg.llm_api_key and provider_key_required(cfg):
+            raise ProviderConfigurationError('LLM_API_KEY is not set. Add it to the backend .env (or use a local '
+                'OpenAI-compatible server such as Ollama via LLM_API_BASE) and restart the API.')
+        start=time.perf_counter()
+        payload={'model':model,'messages':[{'role':'user','content':query}],
+                 'max_tokens':cfg.estimated_output_tokens,'temperature':cfg.llm_temperature}
+        headers={'Authorization':f'Bearer {cfg.llm_api_key}'} if cfg.llm_api_key else {}
+        url=cfg.llm_api_base.rstrip('/')+'/chat/completions'
+        try:
+            async with httpx.AsyncClient(timeout=cfg.request_timeout_seconds) as client:
+                if streaming_enabled():
+                    data=await self._stream(client,url,headers,payload,model)
+                else:
+                    response=await client.post(url,headers=headers,json=payload)
+                    self._raise_for_status(response.status_code,model)
+                    try: data=response.json()
+                    except ValueError as exc: raise ProviderError('The LLM provider returned an unreadable response.') from exc
+        except httpx.TimeoutException as exc:
+            raise ProviderError(f'The LLM provider did not respond within {cfg.request_timeout_seconds:g}s.') from exc
+        except httpx.HTTPError as exc:
+            raise ProviderError(f'Could not reach the LLM provider at LLM_API_BASE ({type(exc).__name__}). '
+                'Check the URL and that the server is running.') from exc
+        answer=self._answer_from(data)
         usage=data.get('usage') or {}; returned_model=data.get('model') or model
         provided_input=self._nonnegative_int(usage.get('prompt_tokens',usage.get('input_tokens')))
         provided_output=self._nonnegative_int(usage.get('completion_tokens',usage.get('output_tokens')))

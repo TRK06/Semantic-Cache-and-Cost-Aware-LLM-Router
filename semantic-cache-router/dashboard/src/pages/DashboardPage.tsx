@@ -6,6 +6,7 @@ import {
 import { api } from '../api/client';
 import type { Analytics } from '../api/types';
 import { navigate } from '../router';
+import { SavingsPanel } from '../components/SavingsPanel';
 import {
   Card, CardHeading, compactNumber, EmptyState, ErrorState, LoadingBlock, MetricCard, money, ms,
   percent, statusTone, StatusBadge, timeOnly,
@@ -62,6 +63,7 @@ export function DashboardPage() {
     {analyticsQuery.error && <ErrorState title="Analytics unavailable" message={analyticsQuery.error instanceof Error ? analyticsQuery.error.message : 'Could not load analytics.'} onRetry={() => analyticsQuery.refetch()} />}
 
     {analytics && <>
+      <SavingsPanel summary={analytics.savings} daily={analytics.daily} />
       <div className="metrics-grid-wide">
         <MetricCard label="Total requests" value={compactNumber(analytics.total_requests)} note={`${compactNumber(analytics.successful_requests)} successful`} icon={<Activity size={16} />} tone="blue" />
         <MetricCard label="Failed requests" value={compactNumber(analytics.failed_requests)} note={`${percent(analytics.error_rate)} error rate`} icon={<TriangleAlert size={16} />} tone={analytics.failed_requests ? 'red' : 'green'} />

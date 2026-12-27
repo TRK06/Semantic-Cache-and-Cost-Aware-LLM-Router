@@ -3,6 +3,7 @@ from app.cache.semantic_cache import SemanticCache, default_generation_config
 from app.cache.embeddings import EmbeddingUnavailable
 from app.core.exceptions import BudgetExceededError, CoalescingTimeoutError
 from app.config import get_settings
+from app.llm.streaming import emit
 from app.llm.provider import Provider
 from app.llm.cost_calculator import CostCalculator, estimate_tokens
 from app.routing.router import ModelRouter
@@ -142,6 +143,7 @@ class QueryService:
             for attempt in range(2):
                 try:
                     llm_start=time.perf_counter()
+                    emit({'type':'model','model':selected,'attempt':attempt+1,'reason':route.get('reason')})
                     generated=await self.provider.generate(query,selected)
                     llm_ms+=(time.perf_counter()-llm_start)*1000
                     requested_model=getattr(generated,'requested_model',None) or selected
@@ -170,6 +172,8 @@ class QueryService:
                 except Exception as exc:
                     failed.add(selected)
                     if attempt==1 or decision.fallback_model is None:raise
+                    # Any partially streamed text came from the failed model; the client must discard it.
+                    emit({'type':'reset','reason':f'{selected} failed ({type(exc).__name__}); trying fallback model'})
                     available=await self._available_monthly_budget(tenant,cap)
                     account_available=available
                     if cap is not None and reservation_id:account_available+=reservation_amount

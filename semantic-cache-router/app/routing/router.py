@@ -79,3 +79,22 @@ class ModelRouter:
 
     def models(self):
         return [{'name':m,'tier':tier,'capability_rank':rank,'input_price_per_million':p.input_per_million,'output_price_per_million':p.output_per_million,'pricing_version':p.version} for m,tier,rank in [(self.cfg.small_model,'small',1),(self.cfg.large_model,'large',3)] for p in [self.costs.prices[m]]]
+
+
+class PinnedModelRouter(ModelRouter):
+    """Always selects one configured model (used by side-by-side comparison), still enforcing budgets."""
+    def __init__(self, model: str):
+        super().__init__(); self.model=model
+
+    def choose(self, query: str, quality: str='balanced', max_cost_usd: float|None=None,
+               failed_models: set[str]|None=None, strategy='rules',
+               monthly_budget_usd:float|None=None) -> RoutingDecision:
+        if self.model in (failed_models or set()):
+            raise RuntimeError(f'Pinned model {self.model} failed')
+        complexity=self.classifier.classify(query)
+        it=estimate_tokens(query); ot=self.cfg.estimated_output_tokens
+        cost=self.costs.estimate(self.model,it,ot)
+        if max_cost_usd is not None and cost>max_cost_usd: raise BudgetExceededError('request',max_cost_usd,cost)
+        if monthly_budget_usd is not None and cost>monthly_budget_usd: raise BudgetExceededError('monthly',monthly_budget_usd,cost)
+        return RoutingDecision(self.model,'Model pinned for side-by-side comparison',complexity,cost,None,
+                               'comparison',it,ot,None)

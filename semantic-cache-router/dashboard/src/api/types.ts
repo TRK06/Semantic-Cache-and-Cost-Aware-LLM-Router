@@ -151,6 +151,19 @@ export interface DailyPoint {
   avg_latency_ms: number;
   input_tokens: number;
   output_tokens: number;
+  estimated_savings_usd: number;
+  cache_savings_usd: number;
+  routing_savings_usd: number;
+}
+
+export interface SavingsSummary {
+  baseline_model: string;
+  baseline_cost_usd: number;
+  actual_estimated_cost_usd: number;
+  total_savings_usd: number;
+  cache_savings_usd: number;
+  routing_savings_usd: number;
+  savings_percent: number;
 }
 
 export interface CacheSafetyCounters {
@@ -181,6 +194,7 @@ export interface SemanticPolicy {
 }
 
 export interface Analytics {
+  savings: SavingsSummary;
   total_requests: number;
   successful_requests: number;
   failed_requests: number;
@@ -481,4 +495,32 @@ export interface RequestFilters {
   conversation_id?: string;
   limit?: number;
   offset?: number;
+}
+
+export interface CompareResult {
+  model: string;
+  status: 'success' | 'error' | 'budget_exceeded';
+  error?: string;
+  answer?: string;
+  returned_model?: string;
+  provider?: string;
+  request_id?: string;
+  input_tokens?: number;
+  output_tokens?: number;
+  estimated_cost_usd?: number;
+  actual_cost_usd?: number | null;
+  usage_source?: string;
+  latency_ms?: number;
+}
+
+export interface CompareResponse {
+  query: string;
+  results: CompareResult[];
+  summary: {
+    cheapest_model: string;
+    fastest_model: string;
+    cost_difference_usd: number;
+    savings_percent: number;
+    cost_ratio: number | null;
+  } | null;
 }
