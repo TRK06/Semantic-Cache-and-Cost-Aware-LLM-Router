@@ -43,9 +43,11 @@ Create `.env.local` to point at another backend or tenant:
 ```dotenv
 VITE_API_BASE_URL=http://localhost:8000
 VITE_TENANT_ID=default
+# Only when the backend has API_KEYS enabled; visible to anyone who loads the bundle.
+# VITE_API_KEY=
 ```
 
-Requests send `X-Tenant-ID` from `VITE_TENANT_ID`. This header is a local tenancy convention, not authentication; production deployments must derive tenant identity in a trusted gateway.
+Requests send `X-Tenant-ID` from `VITE_TENANT_ID`. This header is a local tenancy convention, not authentication. When the backend sets `API_KEYS`, `VITE_API_KEY` is sent as `X-API-Key` and the backend derives the tenant from it; for public deployments prefer a trusted gateway so no key ships in the bundle.
 
 ## Build
 

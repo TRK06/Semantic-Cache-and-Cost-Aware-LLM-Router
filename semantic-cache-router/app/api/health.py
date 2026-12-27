@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 from prometheus_client import generate_latest
 from sqlalchemy import text
@@ -6,6 +6,7 @@ from app.monitoring.metrics import UP
 from app.config import get_settings
 from app.database.connection import session_factory
 from app.services.provider_health import ProviderHealth
+from app.core.security import require_api_key
 
 router=APIRouter()
 
@@ -86,7 +87,7 @@ async def health(request:Request):
     UP.set(1 if payload['status']=='ok' else 0)
     return payload
 
-@router.get('/api/v1/system/health')
+@router.get('/api/v1/system/health',dependencies=[Depends(require_api_key)])
 async def rich_health(request:Request):
     return await system_health(request)
 

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link2, Moon, Settings2, Sun } from 'lucide-react';
-import { api, API_BASE, TENANT_ID } from '../api/client';
+import { api, API_BASE, API_KEY_CONFIGURED, TENANT_ID } from '../api/client';
 import { useChatPreferences } from '../prefs';
 import { useTheme } from '../theme';
 import { navigate } from '../router';
@@ -48,6 +48,7 @@ export function SettingsPage() {
         <div className="stat-pairs compact">
           <div><span>API base</span><strong className="mono">{API_BASE}</strong></div>
           <div><span>Tenant header value</span><strong className="mono">{TENANT_ID}</strong></div>
+          <div><span>API key</span><strong>{API_KEY_CONFIGURED ? 'Configured (VITE_API_KEY)' : 'Not set'}</strong></div>
           <div><span>Health</span><strong>{healthQuery.data ? <StatusBadge label={healthQuery.data.status} tone={statusTone(healthQuery.data.status)} /> : 'Checking'}</strong></div>
           <div><span>Provider</span><strong>{healthQuery.data?.provider_mode==='mock' ? 'MockProvider' : (healthQuery.data?.provider ?? 'Not available')}</strong></div>
           <div><span>Semantic cache</span><strong>{healthQuery.data?.semantic_cache_policy.mode ?? 'Not available'}</strong></div>
@@ -55,7 +56,7 @@ export function SettingsPage() {
         </div>
         {healthQuery.isLoading && <LoadingBlock label="Checking backend" />}
         {healthQuery.error && <ErrorState title="Backend unreachable" message={healthQuery.error instanceof Error ? healthQuery.error.message : 'Could not reach the backend.'} onRetry={() => healthQuery.refetch()} />}
-        <p className="fine-print">This browser never receives provider API keys. Tenant isolation is enforced by the backend using the configured tenant header; in production, derive identity at a trusted gateway.</p>
+        <p className="fine-print">This browser never receives provider API keys. When the backend has API_KEYS configured, the tenant is derived from the API key and the tenant header cannot override it; otherwise the tenant header is trusted, so in production enable API keys or derive identity at a trusted gateway.</p>
         <div className="form-actions"><button type="button" className="btn btn-secondary btn-sm" onClick={() => navigate('/health')}>Open System Health</button></div>
       </Card>
     </div>

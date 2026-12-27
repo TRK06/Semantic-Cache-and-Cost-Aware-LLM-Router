@@ -93,7 +93,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The workspace includes Chat, Dashboard, Usage & Costs, Request History, Cache Manager, Model & Provider, Budget Manager, System Health, and Settings. Set `VITE_API_BASE_URL` when the API is hosted elsewhere and `VITE_TENANT_ID` for a non-default tenant. If the frontend and backend are cross-origin, configure the backend CORS allowlist for that origin before deployment.
+Open `http://localhost:5173`. The workspace includes Chat, Dashboard, Usage & Costs, Request History, Cache Manager, Model & Provider, Budget Manager, System Health, and Settings. Set `VITE_API_BASE_URL` when the API is hosted elsewhere, `VITE_TENANT_ID` for a non-default tenant and `VITE_API_KEY` when the backend requires API keys. If the frontend and backend are cross-origin, add that origin to the backend `CORS_ORIGINS` before deployment.
 
 The backend permits local Vite origins (`5173`) and preview origins (`4173`) by default. Chat context is built and persisted by the backend; the browser never needs provider API keys.
 
@@ -164,15 +164,32 @@ docker compose up --build
 
 Services: API `:8000`, dashboard `:5173`, PostgreSQL `:5432` (internal), Redis Stack `:6379` (published for local dev). Compose uses demo-only Postgres credentials; replace them and use secrets for any real deployment. Health checks wait for PostgreSQL and check API liveness. The stack was verified in the sandbox with a temporary host-network override because its default Docker bridge could not initialize without the kernel's iptables raw table; the committed Compose configuration was not changed for that environment workaround. Redis Stack integration and the real Sentence Transformers model also passed separately. See [`docs/final_technical_report.md`](docs/final_technical_report.md) and [`docs/verification_output.txt`](docs/verification_output.txt) for test evidence.
 
+## Authentication (optional API keys)
+
+By default the API trusts the `X-Tenant-ID` header, which is convenient locally but is **not** authentication. To require API keys, generate one per tenant:
+
+```bash
+python scripts/generate_api_key.py acme
+```
+
+The script prints a plaintext key (give it to the client once) and an `API_KEYS` entry containing only the key's SHA-256 digest. Set `API_KEYS` in the server environment (a JSON object of digest → tenant; merge entries for several tenants). When `API_KEYS` is non-empty:
+
+- every `/api/v1` route (and `/api/v1/system/health`) requires `Authorization: Bearer <key>` or `X-API-Key: <key>`, otherwise `401`;
+- the tenant is taken from the key; an `X-Tenant-ID` header naming a different tenant gets `403`;
+- rate limits are counted per authenticated tenant (per client IP when auth is off), so rotating the tenant header cannot bypass them;
+- `/health` and `/metrics` stay public for load balancers and Prometheus.
+
+Keep real keys and `API_KEYS` values in a local `.env` or a secret manager; never commit them. Set `CORS_ORIGINS` (JSON list) to allow a deployed dashboard origin. For the dashboard, `VITE_API_KEY` in `dashboard/.env.local` sends the key; anything in a browser bundle is visible to its users, so use that only for internal/self-hosted dashboards.
+
 ## Deployment and reliability notes
 
-Use managed PostgreSQL and Redis Stack with TLS, backups, network controls, and proper credentials. Set an authenticated reverse proxy/API gateway, enforce tenant identity, configure CORS narrowly, and use a distributed rate limiter before exposing publicly. Add secret management, tracing, alerting, resource limits, retention policies, and proper migrations/rollbacks. In-memory cache and in-memory rate limit are development fallbacks only. Rate limiting is process-local and not globally coordinated. SQLAlchemy table creation is convenient for local runs; run `alembic upgrade head` for explicit schema management in deployed environments.
+Use managed PostgreSQL and Redis Stack with TLS, backups, network controls, and proper credentials. Enable `API_KEYS` (or an authenticated reverse proxy/API gateway) to enforce tenant identity, configure `CORS_ORIGINS` narrowly, and use a distributed rate limiter before exposing publicly. Add secret management, tracing, alerting, resource limits, retention policies, and proper migrations/rollbacks. In-memory cache and in-memory rate limit are development fallbacks only. Rate limiting is process-local and not globally coordinated. SQLAlchemy table creation is convenient for local runs; run `alembic upgrade head` for explicit schema management in deployed environments.
 
 ## Limitations and future improvements
 
-This is production-oriented but **not certified production-ready**. Semantic reuse is off by default because the expanded 96-pair evaluation remains unsafe (selected CrossEncoder precision 54.5%, 95% CI 34.7–73.1%); see the report. Sentence Transformers requires extra dependencies and a downloaded model; hashing is only an explicit fallback. Blocklist checks cannot replace data classification. Tenant separation is not authentication. Conversation context is derived from stored messages and bounded by configuration; follow-up turns intentionally bypass cache because the transcript changes the meaning of the prompt. The SQL monthly ledger atomically reserves conservative configured estimates but cannot guarantee invoice totals or account for external callers. Actual cost is null unless the provider reports it. Cache coalescing and the rate limiter are process-local, not coordinated across workers. Redis Stack, real PostgreSQL, and learned-model integration tests have passed in this sandbox, but an external LLM provider was not tested. The offline benchmark has zero provider calls and is not cost/quality evidence.
+This is production-oriented but **not certified production-ready**. Semantic reuse is off by default because the expanded 96-pair evaluation remains unsafe (selected CrossEncoder precision 54.5%, 95% CI 34.7–73.1%); see the report. Sentence Transformers requires extra dependencies and a downloaded model; hashing is only an explicit fallback. Blocklist checks cannot replace data classification. Tenant separation is only authenticated when `API_KEYS` is configured; keys are static (no rotation, expiry or scopes). Conversation context is derived from stored messages and bounded by configuration; follow-up turns intentionally bypass cache because the transcript changes the meaning of the prompt. The SQL monthly ledger atomically reserves conservative configured estimates but cannot guarantee invoice totals or account for external callers. Actual cost is null unless the provider reports it. Cache coalescing and the rate limiter are process-local, not coordinated across workers. Redis Stack, real PostgreSQL, and learned-model integration tests have passed in this sandbox, but an external LLM provider was not tested. The offline benchmark has zero provider calls and is not cost/quality evidence.
 
-Next steps: OAuth/JWT gateway identity, distributed coalescing for multi-worker deployments, distributed rate limiting, invoice reconciliation, reservation recovery policy, circuit breakers, background retention, measured latency-aware scoring, and human-reviewed quality evaluation.
+Next steps: OAuth/JWT identity and key rotation/scopes, distributed coalescing for multi-worker deployments, distributed rate limiting, invoice reconciliation, reservation recovery policy, circuit breakers, background retention, measured latency-aware scoring, and human-reviewed quality evaluation.
 
 ## Project layout
 

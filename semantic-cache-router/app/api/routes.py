@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Request, HTTPException, Query
 from sqlalchemy import select, func
 from app.schemas.request import QueryRequest, CacheSearchRequest
 from app.services.query_service import QueryService
-from app.core.security import tenant_id, rate_limit
+from app.core.security import tenant_id, rate_limit, require_api_key
 from app.database.connection import session_factory
 from app.database.models import RequestEvent, Conversation
 from app.routing.router import ModelRouter
@@ -23,7 +23,7 @@ from app.services.request_reader import list_requests, get_request, request_filt
 from app.services.provider_health import ProviderHealth
 from app.schemas.conversation import ConversationCreate, ConversationRename, ChatMessageRequest, BudgetConfigUpdate
 
-router=APIRouter(prefix='/api/v1')
+router=APIRouter(prefix='/api/v1',dependencies=[Depends(require_api_key)])
 def get_service(request:Request)->QueryService: return request.app.state.query_service
 def get_cache(request:Request)->SemanticCache: return request.app.state.query_service.cache
 def get_conversations(request:Request)->ConversationService:

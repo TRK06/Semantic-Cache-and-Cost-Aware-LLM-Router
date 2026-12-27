@@ -8,6 +8,10 @@ import type {
 const configuredBase=(import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/,'');
 export const API_BASE=configuredBase.endsWith('/api/v1') ? configuredBase : `${configuredBase}/api/v1`;
 export const TENANT_ID=import.meta.env.VITE_TENANT_ID || 'default';
+// Optional key for a backend with API_KEYS enabled. It is visible to anyone who can load the bundle,
+// so only use it for internal/self-hosted dashboards; never commit a real value.
+const API_KEY=import.meta.env.VITE_API_KEY || '';
+export const API_KEY_CONFIGURED=Boolean(API_KEY);
 export const DEFAULT_REQUEST_TIMEOUT_MS=45_000;
 
 export class ApiError extends Error {
@@ -57,6 +61,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, timeou
       headers: {
         Accept: 'application/json',
         'X-Tenant-ID': TENANT_ID,
+        ...(API_KEY ? {'X-API-Key': API_KEY} : {}),
         ...(init.body ? {'Content-Type': 'application/json'} : {}),
         ...(init.headers || {}),
       },

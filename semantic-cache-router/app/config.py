@@ -1,9 +1,10 @@
+import re
 from functools import lru_cache
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8', extra='ignore')
+    model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8', extra='ignore', env_ignore_empty=True)
     app_name: str = 'Semantic Cache and Cost-Aware Router'
     environment: str = 'development'
     database_url: str = 'sqlite+aiosqlite:///./semantic_cache.db'
@@ -41,6 +42,24 @@ class Settings(BaseSettings):
     tenant_header: str = 'X-Tenant-ID'
     conversation_context_messages: int = Field(default=12, ge=0, le=50)
     conversation_context_max_chars: int = Field(default=8000, gt=0, le=100000)
+    # Optional API-key auth: JSON object of SHA-256(key) hex digest -> tenant. Empty disables auth.
+    # Generate entries with `python scripts/generate_api_key.py <tenant>`.
+    api_keys: dict[str, str] = Field(default_factory=dict)
+    # Extra browser origins allowed by CORS (JSON list), e.g. ["https://dashboard.example.com"].
+    cors_origins: list[str] = Field(default_factory=list)
+
+    @field_validator('api_keys')
+    @classmethod
+    def _validate_api_keys(cls, value: dict[str, str]) -> dict[str, str]:
+        cleaned={}
+        for digest,tenant in value.items():
+            digest=digest.strip().lower()
+            if not re.fullmatch(r'[0-9a-f]{64}',digest):
+                raise ValueError('API_KEYS must map SHA-256 hex digests (not plaintext keys) to tenants')
+            if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}',tenant or ''):
+                raise ValueError(f'Invalid tenant identifier in API_KEYS: {tenant!r}')
+            cleaned[digest]=tenant
+        return cleaned
 
 @lru_cache
 def get_settings() -> Settings:

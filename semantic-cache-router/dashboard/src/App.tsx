@@ -1,20 +1,22 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Menu, Moon, Sun } from 'lucide-react';
 import { api } from './api/client';
 import { Sidebar } from './components/Sidebar';
 import { StatusBadge, statusTone } from './components/ui';
-import { ChatPage } from './pages/ChatPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { UsagePage } from './pages/UsagePage';
-import { RequestsPage } from './pages/RequestsPage';
-import { CachePage } from './pages/CachePage';
-import { ModelsPage } from './pages/ModelsPage';
-import { BudgetPage } from './pages/BudgetPage';
-import { HealthPage } from './pages/HealthPage';
-import { SettingsPage } from './pages/SettingsPage';
 import { navigate, useHashRoute } from './router';
 import { useTheme } from './theme';
+
+// Pages are code-split so the initial bundle only carries the shell and the current page.
+const ChatPage=lazy(() => import('./pages/ChatPage').then((m) => ({default:m.ChatPage})));
+const DashboardPage=lazy(() => import('./pages/DashboardPage').then((m) => ({default:m.DashboardPage})));
+const UsagePage=lazy(() => import('./pages/UsagePage').then((m) => ({default:m.UsagePage})));
+const RequestsPage=lazy(() => import('./pages/RequestsPage').then((m) => ({default:m.RequestsPage})));
+const CachePage=lazy(() => import('./pages/CachePage').then((m) => ({default:m.CachePage})));
+const ModelsPage=lazy(() => import('./pages/ModelsPage').then((m) => ({default:m.ModelsPage})));
+const BudgetPage=lazy(() => import('./pages/BudgetPage').then((m) => ({default:m.BudgetPage})));
+const HealthPage=lazy(() => import('./pages/HealthPage').then((m) => ({default:m.HealthPage})));
+const SettingsPage=lazy(() => import('./pages/SettingsPage').then((m) => ({default:m.SettingsPage})));
 
 const pageTitles: Record<string,string>={
   chat:'Chat',dashboard:'Dashboard',usage:'Usage & Costs',requests:'Request History',cache:'Cache Manager',
@@ -74,7 +76,7 @@ function App() {
           </button>
         </div>
       </header>
-      <main className="app-content">{content}</main>
+      <main className="app-content"><Suspense fallback={<div className="page" aria-busy="true"><p className="fine-print">Loading…</p></div>}>{content}</Suspense></main>
     </div>
   </div>;
 }

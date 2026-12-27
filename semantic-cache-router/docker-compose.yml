@@ -35,6 +35,9 @@ services:
       REQUEST_TIMEOUT_SECONDS: ${REQUEST_TIMEOUT_SECONDS:-20}
       REQUEST_COALESCE_TIMEOUT_SECONDS: ${REQUEST_COALESCE_TIMEOUT_SECONDS:-60}
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      # Optional auth: JSON map of SHA-256(key) -> tenant (see scripts/generate_api_key.py). Empty = disabled.
+      API_KEYS: ${API_KEYS:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
