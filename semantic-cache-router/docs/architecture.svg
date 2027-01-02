@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Semantic Cache and Cost-Aware LLM Router: system architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #475569; }
+      .group { font-size: 12px; font-weight: 700; letter-spacing: .08em; fill: #64748b; }
+      .h { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .t { font-size: 12px; fill: #334155; }
+      .step { font-size: 12.5px; font-weight: 600; fill: #1e1b4b; }
+      .note { font-size: 11px; fill: #64748b; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .edge-hit { stroke: #059669; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow-green); }
+      .edge-data { stroke: #94a3b8; stroke-width: 1.4; fill: none; stroke-dasharray: 4 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+  <text x="40" y="44" class="title">Semantic Cache &amp; Cost-Aware LLM Router</text>
+  <text x="40" y="66" class="sub">Every request tries a tenant-isolated cache first, then goes to the cheapest model that fits its quality and budget.</text>
+
+  <!-- Clients -->
+  <text x="40" y="104" class="group">CLIENTS</text>
+  <rect x="40" y="114" width="250" height="70" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="58" y="142" class="h">Dashboard &amp; chat</text>
+  <text x="58" y="162" class="t">React + TypeScript (Vite / nginx)</text>
+  <rect x="40" y="196" width="250" height="70" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="58" y="224" class="h">API clients</text>
+  <text x="58" y="244" class="t">curl, services, SDKs (REST + SSE)</text>
+
+  <!-- API layer -->
+  <text x="340" y="104" class="group">FASTAPI APPLICATION</text>
+  <rect x="340" y="114" width="520" height="152" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="356" y="128" width="156" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="368" y="152" class="h">Auth &amp; tenant</text>
+  <text x="368" y="170" class="t">API key → tenant</text>
+  <rect x="522" y="128" width="156" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="534" y="152" class="h">Rate limiter</text>
+  <text x="534" y="170" class="t">per tenant / per IP</text>
+  <rect x="688" y="128" width="156" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="700" y="152" class="h">Validation</text>
+  <text x="700" y="170" class="t">Pydantic, size limits</text>
+  <rect x="356" y="196" width="238" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="368" y="220" class="h">Conversation service</text>
+  <text x="368" y="238" class="t">history, bounded context</text>
+  <rect x="606" y="196" width="238" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="618" y="220" class="h">Compare service</text>
+  <text x="618" y="238" class="t">one question, every model</text>
+
+  <path d="M290,149 L340,170" class="edge"/>
+  <path d="M290,231 L340,210" class="edge"/>
+
+  <!-- Query pipeline -->
+  <text x="40" y="312" class="group">QUERY SERVICE PIPELINE</text>
+  <rect x="40" y="322" width="820" height="196" rx="12" fill="#faf5ff" stroke="#a855f7"/>
+  <path d="M600,266 L600,322" class="edge"/>
+
+  <rect x="58" y="342" width="180" height="64" rx="8" fill="#ffffff" stroke="#a855f7"/>
+  <text x="72" y="366" class="step">1. Exact cache lookup</text>
+  <text x="72" y="384" class="t">tenant + KB version +</text>
+  <text x="72" y="399" class="t">metadata + generation</text>
+
+  <rect x="256" y="342" width="180" height="64" rx="8" fill="#ffffff" stroke="#a855f7" stroke-dasharray="5 4"/>
+  <text x="270" y="366" class="step">2. Semantic lookup</text>
+  <text x="270" y="384" class="t">opt-in: embeddings,</text>
+  <text x="270" y="399" class="t">intent guard, validator</text>
+
+  <rect x="454" y="342" width="180" height="64" rx="8" fill="#ffffff" stroke="#a855f7"/>
+  <text x="468" y="366" class="step">3. Coalesce misses</text>
+  <text x="468" y="384" class="t">identical requests</text>
+  <text x="468" y="399" class="t">share one generation</text>
+
+  <rect x="652" y="342" width="190" height="64" rx="8" fill="#ffffff" stroke="#a855f7"/>
+  <text x="666" y="366" class="step">4. Cost-aware router</text>
+  <text x="666" y="384" class="t">rules or scoring, hard</text>
+  <text x="666" y="399" class="t">cost filter, explainable</text>
+
+  <rect x="652" y="432" width="190" height="64" rx="8" fill="#ffffff" stroke="#a855f7"/>
+  <text x="666" y="456" class="step">5. Budget reservation</text>
+  <text x="666" y="474" class="t">atomic SQL hold per</text>
+  <text x="666" y="489" class="t">tenant and month</text>
+
+  <rect x="454" y="432" width="180" height="64" rx="8" fill="#ffffff" stroke="#a855f7"/>
+  <text x="468" y="456" class="step">6. Generate</text>
+  <text x="468" y="474" class="t">stream tokens; one</text>
+  <text x="468" y="489" class="t">bounded fallback model</text>
+
+  <rect x="58" y="432" width="378" height="64" rx="8" fill="#ffffff" stroke="#a855f7"/>
+  <text x="72" y="456" class="step">7. Store &amp; record</text>
+  <text x="72" y="474" class="t">cache the safe answer with TTL; reconcile the budget;</text>
+  <text x="72" y="489" class="t">log tokens, cost, savings, latency and the routing decision</text>
+
+  <path d="M238,374 L256,374" class="edge"/>
+  <path d="M436,374 L454,374" class="edge"/>
+  <path d="M634,374 L652,374" class="edge"/>
+  <path d="M747,406 L747,432" class="edge"/>
+  <path d="M652,464 L634,464" class="edge"/>
+  <path d="M454,464 L436,464" class="edge"/>
+  <!-- cache hit short-circuit -->
+  <path d="M148,406 L148,432" class="edge-hit"/>
+  <text x="156" y="423" class="note" fill="#059669">hit: no model call</text>
+
+  <!-- Providers -->
+  <text x="900" y="312" class="group">LLM PROVIDERS</text>
+  <rect x="900" y="322" width="260" height="196" rx="12" fill="#ecfeff" stroke="#06b6d4"/>
+  <rect x="916" y="340" width="228" height="50" rx="8" fill="#ffffff" stroke="#67e8f9"/>
+  <text x="930" y="361" class="h">Small model</text>
+  <text x="930" y="378" class="t">e.g. gpt-4o-mini, llama3.2</text>
+  <rect x="916" y="398" width="228" height="50" rx="8" fill="#ffffff" stroke="#67e8f9"/>
+  <text x="930" y="419" class="h">Large model</text>
+  <text x="930" y="436" class="t">e.g. gpt-4o</text>
+  <text x="916" y="470" class="t">Any OpenAI-compatible API:</text>
+  <text x="916" y="487" class="t">OpenAI, Groq, OpenRouter, Ollama</text>
+  <text x="916" y="504" class="note">Mock provider by default (offline)</text>
+  <path d="M560,496 L560,508 L880,508 L880,470 L900,470" class="edge" marker-start="url(#arrow)"/>
+
+  <!-- Data stores -->
+  <text x="40" y="564" class="group">STATE &amp; OBSERVABILITY</text>
+  <rect x="40" y="574" width="250" height="96" rx="12" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="58" y="600" class="h">Redis Stack</text>
+  <text x="58" y="620" class="t">exact keys + HNSW vector index,</text>
+  <text x="58" y="637" class="t">TTL, shared counters</text>
+  <text x="58" y="656" class="note">in-memory fallback for development</text>
+
+  <rect x="320" y="574" width="290" height="96" rx="12" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="338" y="600" class="h">PostgreSQL (SQLite locally)</text>
+  <text x="338" y="620" class="t">request events, conversations,</text>
+  <text x="338" y="637" class="t">budget ledger and tenant config</text>
+  <text x="338" y="656" class="note">Alembic migrations</text>
+
+  <rect x="640" y="574" width="220" height="96" rx="12" fill="#f0fdf4" stroke="#22c55e"/>
+  <text x="658" y="600" class="h">Observability</text>
+  <text x="658" y="620" class="t">Prometheus /metrics,</text>
+  <text x="658" y="637" class="t">JSON logs, health checks,</text>
+  <text x="658" y="654" class="t">analytics API</text>
+
+  <rect x="900" y="574" width="260" height="96" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="918" y="600" class="h">Offline evaluation</text>
+  <text x="918" y="620" class="t">benchmark replay, threshold</text>
+  <text x="918" y="637" class="t">calibration, load test</text>
+  <text x="918" y="654" class="note">scripts/ and data/</text>
+
+  <path d="M58,380 C22,380 22,560 90,574" class="edge-data"/>
+  <path d="M200,496 L180,574" class="edge-data"/>
+  <path d="M330,496 L420,574" class="edge-data"/>
+  <path d="M747,496 L520,574" class="edge-data"/>
+  <path d="M400,496 L700,574" class="edge-data"/>
+
+  <!-- Legend -->
+  <line x1="40" y1="712" x2="80" y2="712" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="88" y="716" class="note">request path</text>
+  <line x1="190" y1="712" x2="230" y2="712" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-green)"/>
+  <text x="238" y="716" class="note">cache hit short-circuit</text>
+  <line x1="380" y1="712" x2="420" y2="712" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="428" y="716" class="note">reads / writes state</text>
+  <rect x="560" y="704" width="26" height="16" rx="4" fill="#ffffff" stroke="#a855f7" stroke-dasharray="5 4"/>
+  <text x="594" y="716" class="note">off by default (experimental)</text>
+</svg>

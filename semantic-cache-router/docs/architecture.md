@@ -1,5 +1,9 @@
 # Architecture
 
+![System architecture](architecture.svg)
+
+The diagram above is a static SVG so it renders in any viewer. The sections below explain each part, followed by Mermaid diagrams of a single request and of a deployment.
+
 ## Components and responsibilities
 
 | Component | Responsibility |
@@ -38,7 +42,63 @@
 4. The query service performs routing, budget enforcement, generation, and telemetry exactly as for `/api/v1/query`.
 5. The assistant turn stores the answer, request ID, and the full execution snapshot. The chat UI can reload the conversation and inspect the persisted decision without re-running the model.
 
-## Diagram
+## Sequence: one query, cache miss then hit
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant A as FastAPI
+    participant Q as QueryService
+    participant K as Cache (Redis / memory)
+    participant R as Router
+    participant L as Budget ledger (SQL)
+    participant P as LLM provider
+    participant D as Telemetry (SQL)
+
+    C->>A: POST /api/v1/query (Bearer key or X-Tenant-ID)
+    A->>A: authenticate, rate-limit, validate
+    A->>Q: answer(query, tenant, quality, metadata)
+    Q->>K: exact lookup (tenant, KB version, metadata, generation config)
+    K-->>Q: miss
+    Q->>R: choose model (quality, cost limits)
+    R-->>Q: gpt-4o-mini + reason
+    Q->>L: reserve estimated maximum cost
+    Q->>P: chat completion
+    P-->>Q: answer + token usage
+    Q->>L: reconcile reservation with final estimate
+    Q->>K: store answer with TTL
+    Q->>D: request event (tokens, cost, savings, latency, routing)
+    Q-->>C: answer + decision record (cache_hit=false)
+
+    C->>A: same request again
+    A->>Q: answer(...)
+    Q->>K: exact lookup
+    K-->>Q: hit
+    Q->>D: request event (zero cost, estimated savings)
+    Q-->>C: cached answer (cache_hit=true, cache_type=exact)
+```
+
+## Deployment topology
+
+```mermaid
+flowchart LR
+  User((Browser)) -->|HTTPS| Proxy[TLS reverse proxy / load balancer]
+  Proxy -->|/| Dash[Dashboard container<br/>nginx :8080]
+  Proxy -->|/api, /docs| API1[API container :8000]
+  Proxy -.-> API2[API replica :8000]
+  API1 --> PG[(PostgreSQL)]
+  API2 --> PG
+  API1 --> RS[(Redis Stack)]
+  API2 --> RS
+  API1 -->|HTTPS| LLM[LLM provider API]
+  Migrate[migrate job<br/>alembic upgrade head] --> PG
+  Prom[Prometheus] -->|scrape /metrics| API1
+```
+
+See [deployment.md](deployment.md) for the step-by-step guide.
+
+## Flowchart: cache and routing decisions
 
 ```mermaid
 flowchart TD
