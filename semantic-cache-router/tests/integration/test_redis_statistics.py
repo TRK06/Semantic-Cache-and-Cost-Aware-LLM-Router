@@ -56,7 +56,8 @@ async def test_real_redis_exact_lookup_bypasses_rejecting_semantic_validator(mon
  import app.cache.redis_client as redis_module
  from app.config import get_settings
  suffix=uuid.uuid4().hex[:12]; index=f'semcache_exact_{suffix}'; prefix=f'semcache_exact_{suffix}:'
- cfg=get_settings().model_copy(update={'semantic_cache_experimental_enabled':True})
+ # Force Redis on: this test is about two instances sharing one real Redis Stack.
+ cfg=get_settings().model_copy(update={'semantic_cache_experimental_enabled':True,'redis_enabled':True})
  monkeypatch.setattr(semantic_module,'get_settings',lambda:cfg)
  base_store=redis_module.RedisVectorStore
  class IsolatedStore(base_store):
