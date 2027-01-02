@@ -1,0 +1,61 @@
+# Production-style overrides for a single host. Use together with the base file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Differences from the development stack:
+#   * POSTGRES_PASSWORD must be set (no demo default); the API connection string uses it.
+#   * A one-shot `migrate` service runs `alembic upgrade head` before the API starts.
+#   * Redis is not published on the host; only the API and dashboard ports are.
+#   * The dashboard is a static nginx build instead of the Vite dev server.
+#   * ENVIRONMENT=production turns off the permissive localhost CORS regex.
+#   * Containers restart automatically and have memory limits.
+# Put TLS in front (Caddy, nginx, a cloud load balancer) before exposing it to the internet.
+x-api-env: &api-env
+  ENVIRONMENT: production
+  DATABASE_URL: postgresql+asyncpg://scr:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/scr
+
+services:
+  migrate:
+    build:
+      context: .
+      args:
+        INSTALL_EMBEDDINGS: ${INSTALL_EMBEDDINGS:-true}
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    environment: *api-env
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    environment: *api-env
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {memory: 2g}
+
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    restart: unless-stopped
+
+  redis:
+    ports: !reset []
+    restart: unless-stopped
+
+  dashboard:
+    image: !reset null
+    build:
+      context: ./dashboard
+      args:
+        VITE_API_BASE_URL: ${PUBLIC_API_URL:-http://localhost:8000}
+        VITE_TENANT_ID: ${VITE_TENANT_ID:-default}
+    working_dir: !reset null
+    volumes: !reset []
+    command: !reset null
+    environment: !reset {}
+    ports: !override ["5173:8080"]
+    restart: unless-stopped
