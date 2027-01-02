@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
   backend:
+    name: Backend tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -26,15 +27,72 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: semantic-cache-router/requirements.txt
+          cache-dependency-path: |
+            semantic-cache-router/requirements.txt
+            semantic-cache-router/requirements-dev.txt
       - name: Install backend dependencies
-        run: python -m pip install -r requirements.txt
-      - name: Run tests
-        run: python -m pytest -q
+        run: python -m pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest -q -m unit
+      - name: Integration tests (HTTP API)
+        run: python -m pytest -q -m integration
+      - name: Coverage report
+        if: matrix.python-version == '3.12'
+        run: python -m pytest -q --cov=app --cov-report=term --cov-report=xml
+      - name: Upload coverage report
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: semantic-cache-router/coverage.xml
       - name: Check offline benchmark runs
         run: BENCHMARK_OUTPUT="$RUNNER_TEMP/benchmark_report.json" python scripts/benchmark.py
 
+  services-integration:
+    name: Integration tests (PostgreSQL + Redis Stack)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: semantic-cache-router
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: scr_test
+          POSTGRES_USER: scr
+          POSTGRES_PASSWORD: scr_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U scr -d scr_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis/redis-stack-server:7.4.0-v3
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      POSTGRES_TEST_DATABASE_URL: postgresql+asyncpg://scr:scr_ci_only@localhost:5432/scr_test
+      RUN_REDIS_INTEGRATION: '1'
+      REDIS_URL: redis://localhost:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: semantic-cache-router/requirements.txt
+      - name: Install backend dependencies
+        run: python -m pip install -r requirements.txt
+      - name: PostgreSQL ledger and Redis statistics tests
+        run: python -m pytest -v tests/integration/test_budget_postgres_integration.py tests/integration/test_redis_statistics.py
+      - name: Apply Alembic migrations to PostgreSQL
+        env:
+          DATABASE_URL: postgresql+asyncpg://scr:scr_ci_only@localhost:5432/scr_test
+        run: python -m alembic upgrade head
+
   dashboard:
+    name: Dashboard build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -50,8 +108,18 @@ jobs:
         run: npm ci && npm run build
 
   docker:
+    name: Docker images
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build API image (lightweight, no embeddings)
         run: docker build --build-arg INSTALL_EMBEDDINGS=false -t semantic-cache-router:ci semantic-cache-router
+      - name: Build dashboard image
+        run: docker build -t semantic-cache-router-dashboard:ci semantic-cache-router/dashboard
+      - name: Smoke-test API container
+        run: |
+          docker run -d --name api -p 8000:8000 -e EMBEDDING_PROVIDER=hash semantic-cache-router:ci
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 2; done
+          curl -fsS -X POST http://localhost:8000/api/v1/query -H 'Content-Type: application/json' \
+            -d '{"query":"CI smoke test"}' | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['status']=='success', d"
+          docker logs api
