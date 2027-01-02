@@ -364,7 +364,7 @@ semantic-cache-router/
 ├── data/                      # Benchmark report (generated)
 ├── docs/                      # Documentation
 ├── scripts/                   # Benchmark + load test harnesses
-├── tests/                     # Unit + API tests
+├── tests/                     # unit/ and integration/ tests
 ├── .env.example               # Configuration template
 ├── requirements.txt           # Python deps
 └── README.md                  # Project overview
