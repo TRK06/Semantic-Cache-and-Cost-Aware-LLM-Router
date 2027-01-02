@@ -1,6 +1,6 @@
 import json, os, subprocess, sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 def test_benchmark_report_is_generated_and_clearly_labeled(tmp_path):
  target=tmp_path/'benchmark_report.json'
  env={**os.environ,'BENCHMARK_OUTPUT':str(target),'BENCHMARK_MODE':'offline'}

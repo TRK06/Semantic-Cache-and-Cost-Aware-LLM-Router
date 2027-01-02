@@ -21,3 +21,14 @@ async def initialized_test_database(tmp_path, monkeypatch):
         await conn.run_sync(Base.metadata.create_all)
     yield engine
     await engine.dispose()
+
+
+def pytest_collection_modifyitems(config, items):
+    """Mark tests by folder so `pytest -m unit` / `pytest -m integration` select a layer."""
+    import pytest
+    for item in items:
+        parts=item.path.parts
+        if 'unit' in parts:
+            item.add_marker(pytest.mark.unit)
+        elif 'integration' in parts:
+            item.add_marker(pytest.mark.integration)

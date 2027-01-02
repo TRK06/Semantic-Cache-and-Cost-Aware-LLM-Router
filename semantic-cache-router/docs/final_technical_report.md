@@ -84,10 +84,10 @@ Full methodology, per-category results, measured CPU overhead, confidence interv
 
 ### Regression tests
 
-- `tests/conftest.py`, `tests/test_api.py`, `tests/test_budget_postgres_integration.py`, `tests/test_budget_reservations.py`
-- `tests/test_cache.py`, `tests/test_cache_coalescing.py`, `tests/test_cost_accounting.py`
-- `tests/test_query_service.py`, `tests/test_query_service_reliability.py`, `tests/test_redis_statistics.py`
-- `tests/test_semantic_validation.py`, `tests/test_semantic_validator_integration.py`
+- `tests/conftest.py`, `tests/integration/test_api.py`, `tests/integration/test_budget_postgres_integration.py`, `tests/unit/test_budget_reservations.py`
+- `tests/unit/test_cache.py`, `tests/unit/test_cache_coalescing.py`, `tests/unit/test_cost_accounting.py`
+- `tests/unit/test_query_service.py`, `tests/unit/test_query_service_reliability.py`, `tests/integration/test_redis_statistics.py`
+- `tests/unit/test_semantic_validation.py`, `tests/integration/test_semantic_validator_integration.py`
 - `scripts/evaluate_semantic_matching.py` — separate-split scoring, normalized overlap checks, and pair-level confidence intervals.
 
 ### Evaluation data, artifacts, and documentation

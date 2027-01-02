@@ -12,7 +12,7 @@ from scripts.calibrate_threshold import (
 )
 from app.cache.embeddings import EmbeddingService
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATASET_PATH = ROOT / "data" / "threshold_calibration_pairs.json"
 
 
